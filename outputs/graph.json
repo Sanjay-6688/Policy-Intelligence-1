@@ -1,0 +1,816 @@
+{
+  "directed": false,
+  "multigraph": false,
+  "graph": {},
+  "nodes": [
+    {
+      "policy_id": "POL-001",
+      "policy_title": "Password Policy",
+      "section": "3.1",
+      "text": "All employees must rotate passwords every 90 days for all corporate accounts, including cloud-hosted systems.",
+      "topic": "password_rotation",
+      "scope": "cloud_accounts",
+      "strength": "mandatory",
+      "polarity": "require",
+      "id": "POL-001-3.1-o1"
+    },
+    {
+      "policy_id": "POL-001",
+      "policy_title": "Password Policy",
+      "section": "3.2",
+      "text": "Passwords must be a minimum of 12 characters and include uppercase, lowercase, numeric, and special characters.",
+      "topic": "password_hygiene",
+      "scope": "general",
+      "strength": "mandatory",
+      "polarity": "require",
+      "id": "POL-001-3.2-o2"
+    },
+    {
+      "policy_id": "POL-001",
+      "policy_title": "Password Policy",
+      "section": "3.3",
+      "text": "Employees must not reuse any of their previous 10 passwords.",
+      "topic": "password_hygiene",
+      "scope": "general",
+      "strength": "prohibited",
+      "polarity": "prohibit",
+      "id": "POL-001-3.3-o3"
+    },
+    {
+      "policy_id": "POL-002",
+      "policy_title": "Cloud Security Policy",
+      "section": "5.1",
+      "text": "All cloud-hosted data stores must use AES-256 encryption at rest.",
+      "topic": "encryption_at_rest",
+      "scope": "cloud_accounts",
+      "strength": "mandatory",
+      "polarity": "require",
+      "id": "POL-002-5.1-o1"
+    },
+    {
+      "policy_id": "POL-002",
+      "policy_title": "Cloud Security Policy",
+      "section": "5.2",
+      "text": "Cloud accounts shall not require periodic password rotation.",
+      "topic": "password_rotation",
+      "scope": "cloud_accounts",
+      "strength": "prohibited",
+      "polarity": "prohibit",
+      "id": "POL-002-5.2-o2"
+    },
+    {
+      "policy_id": "POL-002",
+      "policy_title": "Cloud Security Policy",
+      "section": "5.2",
+      "text": "Instead, multi-factor authentication (MFA) must be enforced on all cloud accounts as the primary defense against credential compromise.",
+      "topic": "mfa",
+      "scope": "cloud_accounts",
+      "strength": "mandatory",
+      "polarity": "require",
+      "id": "POL-002-5.2-o3"
+    },
+    {
+      "policy_id": "POL-002",
+      "policy_title": "Cloud Security Policy",
+      "section": "5.2",
+      "text": "Forced password rotation is deprecated as a control in favor of MFA and will not be required for cloud-hosted systems.",
+      "topic": "password_rotation",
+      "scope": "cloud_accounts",
+      "strength": "prohibited",
+      "polarity": "prohibit",
+      "id": "POL-002-5.2-o4"
+    },
+    {
+      "policy_id": "POL-002",
+      "policy_title": "Cloud Security Policy",
+      "section": "5.3",
+      "text": "CloudTrail (or equivalent audit logging) must be enabled at all times on every account and region.",
+      "topic": "logging_monitoring",
+      "scope": "general",
+      "strength": "mandatory",
+      "polarity": "require",
+      "id": "POL-002-5.3-o5"
+    },
+    {
+      "policy_id": "POL-002",
+      "policy_title": "Cloud Security Policy",
+      "section": "5.3",
+      "text": "Logging must not be disabled outside of an approved, time-boxed exception under the Incident Response Policy.",
+      "topic": "logging_monitoring",
+      "scope": "general",
+      "strength": "prohibited",
+      "polarity": "prohibit",
+      "id": "POL-002-5.3-o6"
+    },
+    {
+      "policy_id": "POL-002",
+      "policy_title": "Cloud Security Policy",
+      "section": "5.4",
+      "text": "Security groups and equivalent network controls must default to deny-all inbound, with exceptions requiring documented business justification and expiration date.",
+      "topic": "firewall_network",
+      "scope": "general",
+      "strength": "mandatory",
+      "polarity": "require",
+      "id": "POL-002-5.4-o7"
+    },
+    {
+      "policy_id": "POL-003",
+      "policy_title": "Acceptable Use Policy",
+      "section": "3.1",
+      "text": "Employees should use strong passwords and are encouraged to avoid writing down credentials.",
+      "topic": "password_hygiene",
+      "scope": "general",
+      "strength": "recommended",
+      "polarity": "require",
+      "id": "POL-003-3.1-o1"
+    },
+    {
+      "policy_id": "POL-003",
+      "policy_title": "Acceptable Use Policy",
+      "section": "3.2",
+      "text": "All web traffic should be encrypted using TLS 1.0 or higher when accessing corporate resources remotely.",
+      "topic": "encryption_at_rest",
+      "scope": "general",
+      "strength": "recommended",
+      "polarity": "require",
+      "id": "POL-003-3.2-o2"
+    },
+    {
+      "policy_id": "POL-004",
+      "policy_title": "Data Classification Policy",
+      "section": "3.2",
+      "text": "Confidential and Restricted data must be encrypted at rest using industry-standard encryption (minimum AES-256) and in transit using TLS 1.2 or higher.",
+      "topic": "encryption_at_rest",
+      "scope": "confidential_restricted_data",
+      "strength": "mandatory",
+      "polarity": "require",
+      "id": "POL-004-3.2-o2"
+    },
+    {
+      "policy_id": "POL-005",
+      "policy_title": "Data Retention Policy",
+      "section": "3.1",
+      "text": "Financial and transactional records must be retained for a minimum of 7 years from the date of creation, in accordance with SOX requirements.",
+      "topic": "data_retention",
+      "scope": "general",
+      "strength": "mandatory",
+      "polarity": "require",
+      "id": "POL-005-3.1-o1"
+    },
+    {
+      "policy_id": "POL-005",
+      "policy_title": "Data Retention Policy",
+      "section": "3.2",
+      "text": "Security and access audit logs must be retained for a minimum of 3 years.",
+      "topic": "log_retention",
+      "scope": "general",
+      "strength": "mandatory",
+      "polarity": "require",
+      "id": "POL-005-3.2-o2"
+    },
+    {
+      "policy_id": "POL-005",
+      "policy_title": "Data Retention Policy",
+      "section": "3.3",
+      "text": "Records must be securely destroyed only after the applicable retention period has elapsed and only with sign-off from Legal.",
+      "topic": "data_retention",
+      "scope": "general",
+      "strength": "mandatory",
+      "polarity": "require",
+      "id": "POL-005-3.3-o3"
+    },
+    {
+      "policy_id": "POL-006",
+      "policy_title": "Data Subject Rights & Privacy Policy",
+      "section": "4.1",
+      "text": "Upon a valid request, personal data of an EU data subject must be deleted within 30 days, except where the organization is subject to an overriding legal retention obligation.",
+      "topic": "data_retention",
+      "scope": "eu_data_subjects",
+      "strength": "mandatory",
+      "polarity": "require",
+      "id": "POL-006-4.1-o1"
+    },
+    {
+      "policy_id": "POL-006",
+      "policy_title": "Data Subject Rights & Privacy Policy",
+      "section": "4.2",
+      "text": "Personal data must not be retained longer than necessary for the purpose for which it was collected.",
+      "topic": "data_retention",
+      "scope": "general",
+      "strength": "prohibited",
+      "polarity": "prohibit",
+      "id": "POL-006-4.2-o2"
+    },
+    {
+      "policy_id": "POL-007",
+      "policy_title": "Network Security Policy",
+      "section": "3.1",
+      "text": "All employees must use the corporate VPN when accessing internal systems remotely.",
+      "topic": "vpn_remote_access",
+      "scope": "all_employees",
+      "strength": "mandatory",
+      "polarity": "require",
+      "id": "POL-007-3.1-o1"
+    },
+    {
+      "policy_id": "POL-007",
+      "policy_title": "Network Security Policy",
+      "section": "3.1",
+      "text": "Split-tunneling is prohibited.",
+      "topic": "vpn_remote_access",
+      "scope": "general",
+      "strength": "prohibited",
+      "polarity": "prohibit",
+      "id": "POL-007-3.1-o2"
+    },
+    {
+      "policy_id": "POL-007",
+      "policy_title": "Network Security Policy",
+      "section": "3.2",
+      "text": "TLS 1.0 and SHA-1 remain an approved, recommended fallback for backward compatibility with legacy vendor appliances until those appliances are decommissioned.",
+      "topic": "encryption_in_transit",
+      "scope": "vendors",
+      "strength": "recommended",
+      "polarity": "require",
+      "id": "POL-007-3.2-o3"
+    },
+    {
+      "policy_id": "POL-007",
+      "policy_title": "Network Security Policy",
+      "section": "3.3",
+      "text": "All inbound firewall rules must be reviewed quarterly and documented with business justification.",
+      "topic": "firewall_network",
+      "scope": "general",
+      "strength": "mandatory",
+      "polarity": "require",
+      "id": "POL-007-3.3-o4"
+    },
+    {
+      "policy_id": "POL-008",
+      "policy_title": "Remote Access & CI/CD Exception Policy",
+      "section": "2.1",
+      "text": "CI/CD pipelines are exempt from the corporate VPN requirement defined in the Network Security Policy when connecting to deployment targets, provided that connections are authenticated via short-lived, scoped service credentials and originate from an allow-listed CI/CD IP range.",
+      "topic": "vpn_remote_access",
+      "scope": "cicd_pipelines",
+      "strength": "prohibited",
+      "polarity": "prohibit",
+      "id": "POL-008-2.1-o1"
+    },
+    {
+      "policy_id": "POL-009",
+      "policy_title": "Encryption Standards Policy",
+      "section": "3.1",
+      "text": "All Confidential and Restricted data must be encrypted at rest using AES-256 or stronger.",
+      "topic": "encryption_at_rest",
+      "scope": "confidential_restricted_data",
+      "strength": "mandatory",
+      "polarity": "require",
+      "id": "POL-009-3.1-o1"
+    },
+    {
+      "policy_id": "POL-009",
+      "policy_title": "Encryption Standards Policy",
+      "section": "3.2",
+      "text": "All data in transit must use TLS 1.2 or higher.",
+      "topic": "encryption_in_transit",
+      "scope": "general",
+      "strength": "mandatory",
+      "polarity": "require",
+      "id": "POL-009-3.2-o2"
+    },
+    {
+      "policy_id": "POL-009",
+      "policy_title": "Encryption Standards Policy",
+      "section": "3.2",
+      "text": "TLS 1.0 and TLS 1.1 are prohibited for any new system.",
+      "topic": "encryption_in_transit",
+      "scope": "general",
+      "strength": "prohibited",
+      "polarity": "prohibit",
+      "id": "POL-009-3.2-o3"
+    },
+    {
+      "policy_id": "POL-009",
+      "policy_title": "Encryption Standards Policy",
+      "section": "3.3",
+      "text": "Encryption keys must be rotated at least annually and stored in an approved key management system (KMS/HSM).",
+      "topic": "encryption_at_rest",
+      "scope": "general",
+      "strength": "mandatory",
+      "polarity": "require",
+      "id": "POL-009-3.3-o4"
+    },
+    {
+      "policy_id": "POL-010",
+      "policy_title": "Cloud Storage Security Policy",
+      "section": "4.1",
+      "text": "All cloud object and block storage containing Confidential or Restricted data must be encrypted at rest using AES-256 encryption.",
+      "topic": "encryption_at_rest",
+      "scope": "confidential_restricted_data",
+      "strength": "mandatory",
+      "polarity": "require",
+      "id": "POL-010-4.1-o1"
+    },
+    {
+      "policy_id": "POL-011",
+      "policy_title": "Logging & Monitoring Policy",
+      "section": "3.1",
+      "text": "Audit logging (including CloudTrail or equivalent) must remain enabled at all times on all production systems.",
+      "topic": "logging_monitoring",
+      "scope": "production_systems",
+      "strength": "mandatory",
+      "polarity": "require",
+      "id": "POL-011-3.1-o1"
+    },
+    {
+      "policy_id": "POL-011",
+      "policy_title": "Logging & Monitoring Policy",
+      "section": "3.1",
+      "text": "Logging must not be manually disabled by an engineer for debugging or any other ad hoc purpose.",
+      "topic": "logging_monitoring",
+      "scope": "general",
+      "strength": "prohibited",
+      "polarity": "prohibit",
+      "id": "POL-011-3.1-o2"
+    },
+    {
+      "policy_id": "POL-011",
+      "policy_title": "Logging & Monitoring Policy",
+      "section": "3.2",
+      "text": "Log data must be retained for a minimum of 1 year in an immutable store.",
+      "topic": "log_retention",
+      "scope": "general",
+      "strength": "mandatory",
+      "polarity": "require",
+      "id": "POL-011-3.2-o3"
+    },
+    {
+      "policy_id": "POL-012",
+      "policy_title": "Incident Response Policy",
+      "section": "5.1",
+      "text": "During an active, declared security incident, the Incident Commander may authorize temporary suspension of specific logging or monitoring controls for a maximum of 4 hours if required for forensic isolation, provided the exception is documented in the incident ticket and reviewed within 24 hours by the CISO.",
+      "topic": "logging_monitoring",
+      "scope": "general",
+      "strength": "mandatory",
+      "polarity": "require",
+      "id": "POL-012-5.1-o1"
+    },
+    {
+      "policy_id": "POL-013",
+      "policy_title": "Identity & Access Management Policy",
+      "section": "3.1",
+      "text": "Multi-factor authentication (MFA) must be enforced for all privileged and administrative accounts on all systems, with no exceptions.",
+      "topic": "mfa",
+      "scope": "privileged_accounts",
+      "strength": "mandatory",
+      "polarity": "require",
+      "id": "POL-013-3.1-o1"
+    },
+    {
+      "policy_id": "POL-014",
+      "policy_title": "Legacy Systems Support Policy",
+      "section": "3.1",
+      "text": "The legacy administrative console for on-prem systems may be accessed using a strong password alone; MFA is not required for these consoles due to compatibility limitations with the legacy authentication module.",
+      "topic": "mfa",
+      "scope": "legacy_admin_console",
+      "strength": "prohibited",
+      "polarity": "prohibit",
+      "id": "POL-014-3.1-o1"
+    },
+    {
+      "policy_id": "POL-016",
+      "policy_title": "Data Backup Policy",
+      "section": "3.1",
+      "text": "All production systems must maintain a daily on-premises backup in addition to any other backup mechanism, retained for a minimum of 30 days.",
+      "topic": "backup",
+      "scope": "production_systems",
+      "strength": "mandatory",
+      "polarity": "require",
+      "id": "POL-016-3.1-o1"
+    },
+    {
+      "policy_id": "POL-016",
+      "policy_title": "Data Backup Policy",
+      "section": "3.2",
+      "text": "Backup restoration must be tested quarterly.",
+      "topic": "backup",
+      "scope": "general",
+      "strength": "mandatory",
+      "polarity": "require",
+      "id": "POL-016-3.2-o2"
+    },
+    {
+      "policy_id": "POL-016",
+      "policy_title": "Data Backup Policy",
+      "section": "3.3",
+      "text": "Backup media must be encrypted at rest.",
+      "topic": "encryption_at_rest",
+      "scope": "general",
+      "strength": "mandatory",
+      "polarity": "require",
+      "id": "POL-016-3.3-o3"
+    },
+    {
+      "policy_id": "POL-017",
+      "policy_title": "Cloud Resilience & Backup Policy",
+      "section": "4.1",
+      "text": "Cloud-hosted systems using managed multi-region replication (e.g., S3 cross-region replication, Azure geo-redundant storage) are exempt from the on-premises backup requirement defined in the Data Backup Policy, provided replication is verified quarterly and covers all Restricted-tier data.",
+      "topic": "backup",
+      "scope": "cloud_accounts",
+      "strength": "prohibited",
+      "polarity": "prohibit",
+      "id": "POL-017-4.1-o1"
+    }
+  ],
+  "edges": [
+    {
+      "relationship": "CONFLICT",
+      "confidence": 0.88,
+      "explanation": "POL-001 \u00a73.1 ('All employees must rotate passwords every 90 days for all corporate accounts, including cloud-hosted systems.') requires 'password_rotation', while POL-002 \u00a75.2 ('Forced password rotation is deprecated as a control in favor of MFA and will not be required for cloud-hosted systems.') prohibits or exempts the same obligation. Both apply to overlapping scope ('cloud_accounts' vs 'cloud_accounts'). These are both active, approved policies.",
+      "color": "#B3261E",
+      "source": "POL-001-3.1-o1",
+      "target": "POL-002-5.2-o4"
+    },
+    {
+      "relationship": "CONFLICT",
+      "confidence": 0.88,
+      "explanation": "POL-001 \u00a73.1 ('All employees must rotate passwords every 90 days for all corporate accounts, including cloud-hosted systems.') requires 'password_rotation', while POL-002 \u00a75.2 ('Cloud accounts shall not require periodic password rotation.') prohibits or exempts the same obligation. Both apply to overlapping scope ('cloud_accounts' vs 'cloud_accounts'). These are both active, approved policies.",
+      "color": "#B3261E",
+      "source": "POL-001-3.1-o1",
+      "target": "POL-002-5.2-o2"
+    },
+    {
+      "relationship": "COMPLEMENTARY",
+      "confidence": 0.65,
+      "explanation": "POL-001 \u00a73.2 and POL-003 \u00a73.1 both address 'password_hygiene' in different scopes ('general' vs 'general') without contradicting each other. Related but not duplicative.",
+      "color": "#2F6F62",
+      "source": "POL-001-3.2-o2",
+      "target": "POL-003-3.1-o1"
+    },
+    {
+      "relationship": "COMPLEMENTARY",
+      "confidence": 0.5,
+      "explanation": "POL-001 \u00a73.3 and POL-003 \u00a73.1 both touch on 'password_hygiene' with superficially opposite polarity, but the topic is broad enough (general password/credential guidance rather than one specific rule) that this doesn't read as a real contradiction. Flagged for human review rather than auto-classified as CONFLICT.",
+      "color": "#2F6F62",
+      "source": "POL-001-3.3-o3",
+      "target": "POL-003-3.1-o1"
+    },
+    {
+      "relationship": "COMPLEMENTARY",
+      "confidence": 0.65,
+      "explanation": "POL-002 \u00a75.1 and POL-010 \u00a74.1 both address 'encryption_at_rest' in different scopes ('cloud_accounts' vs 'confidential_restricted_data') without contradicting each other. Related but not duplicative.",
+      "color": "#2F6F62",
+      "source": "POL-002-5.1-o1",
+      "target": "POL-010-4.1-o1"
+    },
+    {
+      "relationship": "COMPLEMENTARY",
+      "confidence": 0.65,
+      "explanation": "POL-002 \u00a75.1 and POL-009 \u00a73.1 both address 'encryption_at_rest' in different scopes ('cloud_accounts' vs 'confidential_restricted_data') without contradicting each other. Related but not duplicative.",
+      "color": "#2F6F62",
+      "source": "POL-002-5.1-o1",
+      "target": "POL-009-3.1-o1"
+    },
+    {
+      "relationship": "COMPLEMENTARY",
+      "confidence": 0.65,
+      "explanation": "POL-002 \u00a75.1 and POL-004 \u00a73.2 both address 'encryption_at_rest' in different scopes ('cloud_accounts' vs 'confidential_restricted_data') without contradicting each other. Related but not duplicative.",
+      "color": "#2F6F62",
+      "source": "POL-002-5.1-o1",
+      "target": "POL-004-3.2-o2"
+    },
+    {
+      "relationship": "COMPLEMENTARY",
+      "confidence": 0.65,
+      "explanation": "POL-002 \u00a75.1 and POL-016 \u00a73.3 both address 'encryption_at_rest' in different scopes ('cloud_accounts' vs 'general') without contradicting each other. Related but not duplicative.",
+      "color": "#2F6F62",
+      "source": "POL-002-5.1-o1",
+      "target": "POL-016-3.3-o3"
+    },
+    {
+      "relationship": "COMPLEMENTARY",
+      "confidence": 0.65,
+      "explanation": "POL-002 \u00a75.1 and POL-009 \u00a73.3 both address 'encryption_at_rest' in different scopes ('cloud_accounts' vs 'general') without contradicting each other. Related but not duplicative.",
+      "color": "#2F6F62",
+      "source": "POL-002-5.1-o1",
+      "target": "POL-009-3.3-o4"
+    },
+    {
+      "relationship": "COMPLEMENTARY",
+      "confidence": 0.65,
+      "explanation": "POL-002 \u00a75.1 and POL-003 \u00a73.2 both address 'encryption_at_rest' in different scopes ('cloud_accounts' vs 'general') without contradicting each other. Related but not duplicative.",
+      "color": "#2F6F62",
+      "source": "POL-002-5.1-o1",
+      "target": "POL-003-3.2-o2"
+    },
+    {
+      "relationship": "COMPLEMENTARY",
+      "confidence": 0.65,
+      "explanation": "POL-002 \u00a75.2 and POL-013 \u00a73.1 both address 'mfa' in different scopes ('cloud_accounts' vs 'privileged_accounts') without contradicting each other. Related but not duplicative.",
+      "color": "#2F6F62",
+      "source": "POL-002-5.2-o3",
+      "target": "POL-013-3.1-o1"
+    },
+    {
+      "relationship": "CONFLICT",
+      "confidence": 0.74,
+      "explanation": "POL-002 \u00a75.2 ('Instead, multi-factor authentication (MFA) must be enforced on all cloud accounts as the primary defense against credential compromise.') requires 'mfa', while POL-014 \u00a73.1 ('The legacy administrative console for on-prem systems may be accessed using a strong password alone; MFA is not required for these consoles due to compatibility limitations with the legacy authentication module.') prohibits or exempts the same obligation. Scopes differ ('cloud_accounts' vs 'legacy_admin_console') but no exception clause reconciles them \u2014 this looks like an unaddressed gap rather than an intentional carve-out. These are both active, approved policies.",
+      "color": "#B3261E",
+      "source": "POL-002-5.2-o3",
+      "target": "POL-014-3.1-o1"
+    },
+    {
+      "relationship": "COMPLEMENTARY",
+      "confidence": 0.65,
+      "explanation": "POL-002 \u00a75.2 and POL-014 \u00a73.1 both address 'password_rotation/mfa' in different scopes ('cloud_accounts' vs 'legacy_admin_console') without contradicting each other. Related but not duplicative.",
+      "color": "#2F6F62",
+      "source": "POL-002-5.2-o4",
+      "target": "POL-014-3.1-o1"
+    },
+    {
+      "relationship": "COMPLEMENTARY",
+      "confidence": 0.65,
+      "explanation": "POL-002 \u00a75.3 and POL-011 \u00a73.1 both address 'logging_monitoring' in different scopes ('general' vs 'production_systems') without contradicting each other. Related but not duplicative.",
+      "color": "#2F6F62",
+      "source": "POL-002-5.3-o5",
+      "target": "POL-011-3.1-o1"
+    },
+    {
+      "relationship": "REDUNDANT",
+      "confidence": 0.75,
+      "explanation": "POL-002 \u00a75.3 and POL-011 \u00a73.1 both govern 'logging_monitoring': one requires the control stay enabled, the other prohibits disabling it. These are the same underlying mandate expressed in opposite grammatical form, not a genuine contradiction.",
+      "color": "#B8923F",
+      "source": "POL-002-5.3-o5",
+      "target": "POL-011-3.1-o2"
+    },
+    {
+      "relationship": "COMPLEMENTARY",
+      "confidence": 0.78,
+      "explanation": "POL-002 \u00a75.3 and POL-012 \u00a75.1 both govern 'logging_monitoring', within the same general scope. One of them defines an authorized process/exception: \"if required for forensic isolation, provided the exception is documented in the incident ticket and reviewed within 24 hours by the CISO.\". This reads as a reconciled carve-out rather than a competing baseline rule \u2014 confirm the exception process is still active.",
+      "color": "#2F6F62",
+      "source": "POL-002-5.3-o5",
+      "target": "POL-012-5.1-o1"
+    },
+    {
+      "relationship": "REDUNDANT",
+      "confidence": 0.8,
+      "explanation": "POL-002 \u00a75.3 and POL-011 \u00a73.1 impose the same 'logging_monitoring' obligation ('prohibited') on the same scope ('general') in different wording. Consider consolidating ownership or cross-referencing one policy from the other to reduce maintenance burden.",
+      "color": "#B8923F",
+      "source": "POL-002-5.3-o6",
+      "target": "POL-011-3.1-o2"
+    },
+    {
+      "relationship": "COMPLEMENTARY",
+      "confidence": 0.82,
+      "explanation": "POL-012 carves out a scoped exception to POL-002's 'logging_monitoring' requirement for 'general' rather than contradicting it outright. POL-002 \u00a75.3 applies to 'general'; POL-012 \u00a75.1 narrows this to 'general', conditioned on: \"if required for forensic isolation, provided the exception is documented in the incident ticket and reviewed within 24 hours by the CISO.\". This reads as an authorized carve-out, not an unreconciled conflict \u2014 but confirm the exception is still actively enforced.",
+      "color": "#2F6F62",
+      "source": "POL-002-5.3-o6",
+      "target": "POL-012-5.1-o1"
+    },
+    {
+      "relationship": "REDUNDANT",
+      "confidence": 0.75,
+      "explanation": "POL-002 \u00a75.3 and POL-011 \u00a73.1 both govern 'logging_monitoring': one requires the control stay enabled, the other prohibits disabling it. These are the same underlying mandate expressed in opposite grammatical form, not a genuine contradiction.",
+      "color": "#B8923F",
+      "source": "POL-002-5.3-o6",
+      "target": "POL-011-3.1-o1"
+    },
+    {
+      "relationship": "REDUNDANT",
+      "confidence": 0.8,
+      "explanation": "POL-002 \u00a75.4 and POL-007 \u00a73.3 impose the same 'firewall_network' obligation ('mandatory') on the same scope ('general') in different wording. Consider consolidating ownership or cross-referencing one policy from the other to reduce maintenance burden.",
+      "color": "#B8923F",
+      "source": "POL-002-5.4-o7",
+      "target": "POL-007-3.3-o4"
+    },
+    {
+      "relationship": "COMPLEMENTARY",
+      "confidence": 0.65,
+      "explanation": "POL-003 \u00a73.2 and POL-004 \u00a73.2 both address 'encryption_at_rest' in different scopes ('general' vs 'confidential_restricted_data') without contradicting each other. Related but not duplicative.",
+      "color": "#2F6F62",
+      "source": "POL-003-3.2-o2",
+      "target": "POL-004-3.2-o2"
+    },
+    {
+      "relationship": "COMPLEMENTARY",
+      "confidence": 0.65,
+      "explanation": "POL-003 \u00a73.2 and POL-016 \u00a73.3 both address 'encryption_at_rest' in different scopes ('general' vs 'general') without contradicting each other. Related but not duplicative.",
+      "color": "#2F6F62",
+      "source": "POL-003-3.2-o2",
+      "target": "POL-016-3.3-o3"
+    },
+    {
+      "relationship": "COMPLEMENTARY",
+      "confidence": 0.65,
+      "explanation": "POL-003 \u00a73.2 and POL-009 \u00a73.1 both address 'encryption_at_rest' in different scopes ('general' vs 'confidential_restricted_data') without contradicting each other. Related but not duplicative.",
+      "color": "#2F6F62",
+      "source": "POL-003-3.2-o2",
+      "target": "POL-009-3.1-o1"
+    },
+    {
+      "relationship": "COMPLEMENTARY",
+      "confidence": 0.65,
+      "explanation": "POL-003 \u00a73.2 and POL-010 \u00a74.1 both address 'encryption_at_rest' in different scopes ('general' vs 'confidential_restricted_data') without contradicting each other. Related but not duplicative.",
+      "color": "#2F6F62",
+      "source": "POL-003-3.2-o2",
+      "target": "POL-010-4.1-o1"
+    },
+    {
+      "relationship": "COMPLEMENTARY",
+      "confidence": 0.65,
+      "explanation": "POL-003 \u00a73.2 and POL-009 \u00a73.3 both address 'encryption_at_rest' in different scopes ('general' vs 'general') without contradicting each other. Related but not duplicative.",
+      "color": "#2F6F62",
+      "source": "POL-003-3.2-o2",
+      "target": "POL-009-3.3-o4"
+    },
+    {
+      "relationship": "REDUNDANT",
+      "confidence": 0.8,
+      "explanation": "POL-004 \u00a73.2 and POL-009 \u00a73.1 impose the same 'encryption_at_rest' obligation ('mandatory') on the same scope ('confidential_restricted_data') in different wording. Consider consolidating ownership or cross-referencing one policy from the other to reduce maintenance burden.",
+      "color": "#B8923F",
+      "source": "POL-004-3.2-o2",
+      "target": "POL-009-3.1-o1"
+    },
+    {
+      "relationship": "REDUNDANT",
+      "confidence": 0.8,
+      "explanation": "POL-004 \u00a73.2 and POL-010 \u00a74.1 impose the same 'encryption_at_rest' obligation ('mandatory') on the same scope ('confidential_restricted_data') in different wording. Consider consolidating ownership or cross-referencing one policy from the other to reduce maintenance burden.",
+      "color": "#B8923F",
+      "source": "POL-004-3.2-o2",
+      "target": "POL-010-4.1-o1"
+    },
+    {
+      "relationship": "COMPLEMENTARY",
+      "confidence": 0.65,
+      "explanation": "POL-004 \u00a73.2 and POL-016 \u00a73.3 both address 'encryption_at_rest' in different scopes ('confidential_restricted_data' vs 'general') without contradicting each other. Related but not duplicative.",
+      "color": "#2F6F62",
+      "source": "POL-004-3.2-o2",
+      "target": "POL-016-3.3-o3"
+    },
+    {
+      "relationship": "COMPLEMENTARY",
+      "confidence": 0.65,
+      "explanation": "POL-004 \u00a73.2 and POL-009 \u00a73.3 both address 'encryption_at_rest' in different scopes ('confidential_restricted_data' vs 'general') without contradicting each other. Related but not duplicative.",
+      "color": "#2F6F62",
+      "source": "POL-004-3.2-o2",
+      "target": "POL-009-3.3-o4"
+    },
+    {
+      "relationship": "CONFLICT",
+      "confidence": 0.88,
+      "explanation": "POL-005 \u00a73.1 ('Financial and transactional records must be retained for a minimum of 7 years from the date of creation, in accordance with SOX requirements.') requires 'data_retention', while POL-006 \u00a74.2 ('Personal data must not be retained longer than necessary for the purpose for which it was collected.') prohibits or exempts the same obligation. Both apply to overlapping scope ('general' vs 'general'). These are both active, approved policies.",
+      "color": "#B3261E",
+      "source": "POL-005-3.1-o1",
+      "target": "POL-006-4.2-o2"
+    },
+    {
+      "relationship": "COMPLEMENTARY",
+      "confidence": 0.78,
+      "explanation": "POL-005 \u00a73.1 and POL-006 \u00a74.1 both govern 'data_retention', applying to a different scope ('general' vs 'eu_data_subjects'). One of them defines an authorized process/exception: \"except where the organization is subject to an overriding legal retention obligation.\". This reads as a reconciled carve-out rather than a competing baseline rule \u2014 confirm the exception process is still active.",
+      "color": "#2F6F62",
+      "source": "POL-005-3.1-o1",
+      "target": "POL-006-4.1-o1"
+    },
+    {
+      "relationship": "CONFLICT",
+      "confidence": 0.8,
+      "explanation": "POL-005 \u00a73.2 specifies '3_years' while POL-011 \u00a73.2 specifies '1_years' for the same 'log_retention' obligation and overlapping scope ('general'). These parameters cannot both be satisfied simultaneously.",
+      "color": "#B3261E",
+      "source": "POL-005-3.2-o2",
+      "target": "POL-011-3.2-o3"
+    },
+    {
+      "relationship": "COMPLEMENTARY",
+      "confidence": 0.78,
+      "explanation": "POL-005 \u00a73.3 and POL-006 \u00a74.1 both govern 'data_retention', applying to a different scope ('general' vs 'eu_data_subjects'). One of them defines an authorized process/exception: \"except where the organization is subject to an overriding legal retention obligation.\". This reads as a reconciled carve-out rather than a competing baseline rule \u2014 confirm the exception process is still active.",
+      "color": "#2F6F62",
+      "source": "POL-005-3.3-o3",
+      "target": "POL-006-4.1-o1"
+    },
+    {
+      "relationship": "CONFLICT",
+      "confidence": 0.88,
+      "explanation": "POL-005 \u00a73.3 ('Records must be securely destroyed only after the applicable retention period has elapsed and only with sign-off from Legal.') requires 'data_retention', while POL-006 \u00a74.2 ('Personal data must not be retained longer than necessary for the purpose for which it was collected.') prohibits or exempts the same obligation. Both apply to overlapping scope ('general' vs 'general'). These are both active, approved policies.",
+      "color": "#B3261E",
+      "source": "POL-005-3.3-o3",
+      "target": "POL-006-4.2-o2"
+    },
+    {
+      "relationship": "COMPLEMENTARY",
+      "confidence": 0.82,
+      "explanation": "POL-008 carves out a scoped exception to POL-007's 'vpn_remote_access' requirement for 'cicd_pipelines' rather than contradicting it outright. POL-007 \u00a73.1 applies to 'all_employees'; POL-008 \u00a72.1 narrows this to 'cicd_pipelines', conditioned on: \"provided that connections are authenticated via short-lived, scoped service credentials and originate from an allow-listed CI/CD IP range.\". This reads as an authorized carve-out, not an unreconciled conflict \u2014 but confirm the exception is still actively enforced.",
+      "color": "#2F6F62",
+      "source": "POL-007-3.1-o1",
+      "target": "POL-008-2.1-o1"
+    },
+    {
+      "relationship": "COMPLEMENTARY",
+      "confidence": 0.78,
+      "explanation": "POL-007 \u00a73.1 and POL-008 \u00a72.1 both govern 'vpn_remote_access', applying to a different scope ('general' vs 'cicd_pipelines'). One of them defines an authorized process/exception: \"provided that connections are authenticated via short-lived, scoped service credentials and originate from an allow-listed CI/CD IP range.\". This reads as a reconciled carve-out rather than a competing baseline rule \u2014 confirm the exception process is still active.",
+      "color": "#2F6F62",
+      "source": "POL-007-3.1-o2",
+      "target": "POL-008-2.1-o1"
+    },
+    {
+      "relationship": "CONFLICT",
+      "confidence": 0.74,
+      "explanation": "POL-007 \u00a73.2 ('TLS 1.0 and SHA-1 remain an approved, recommended fallback for backward compatibility with legacy vendor appliances until those appliances are decommissioned.') requires 'encryption_in_transit', while POL-009 \u00a73.2 ('TLS 1.0 and TLS 1.1 are prohibited for any new system.') prohibits or exempts the same obligation. Scopes differ ('vendors' vs 'general') but no exception clause reconciles them \u2014 this looks like an unaddressed gap rather than an intentional carve-out. These are both active, approved policies.",
+      "color": "#B3261E",
+      "source": "POL-007-3.2-o3",
+      "target": "POL-009-3.2-o3"
+    },
+    {
+      "relationship": "COMPLEMENTARY",
+      "confidence": 0.65,
+      "explanation": "POL-007 \u00a73.2 and POL-009 \u00a73.2 both address 'encryption_in_transit' in different scopes ('vendors' vs 'general') without contradicting each other. Related but not duplicative.",
+      "color": "#2F6F62",
+      "source": "POL-007-3.2-o3",
+      "target": "POL-009-3.2-o2"
+    },
+    {
+      "relationship": "REDUNDANT",
+      "confidence": 0.8,
+      "explanation": "POL-009 \u00a73.1 and POL-010 \u00a74.1 impose the same 'encryption_at_rest' obligation ('mandatory') on the same scope ('confidential_restricted_data') in different wording. Consider consolidating ownership or cross-referencing one policy from the other to reduce maintenance burden.",
+      "color": "#B8923F",
+      "source": "POL-009-3.1-o1",
+      "target": "POL-010-4.1-o1"
+    },
+    {
+      "relationship": "COMPLEMENTARY",
+      "confidence": 0.65,
+      "explanation": "POL-009 \u00a73.1 and POL-016 \u00a73.3 both address 'encryption_at_rest' in different scopes ('confidential_restricted_data' vs 'general') without contradicting each other. Related but not duplicative.",
+      "color": "#2F6F62",
+      "source": "POL-009-3.1-o1",
+      "target": "POL-016-3.3-o3"
+    },
+    {
+      "relationship": "REDUNDANT",
+      "confidence": 0.8,
+      "explanation": "POL-009 \u00a73.3 and POL-016 \u00a73.3 impose the same 'encryption_at_rest' obligation ('mandatory') on the same scope ('general') in different wording. Consider consolidating ownership or cross-referencing one policy from the other to reduce maintenance burden.",
+      "color": "#B8923F",
+      "source": "POL-009-3.3-o4",
+      "target": "POL-016-3.3-o3"
+    },
+    {
+      "relationship": "COMPLEMENTARY",
+      "confidence": 0.65,
+      "explanation": "POL-009 \u00a73.3 and POL-010 \u00a74.1 both address 'encryption_at_rest' in different scopes ('general' vs 'confidential_restricted_data') without contradicting each other. Related but not duplicative.",
+      "color": "#2F6F62",
+      "source": "POL-009-3.3-o4",
+      "target": "POL-010-4.1-o1"
+    },
+    {
+      "relationship": "COMPLEMENTARY",
+      "confidence": 0.65,
+      "explanation": "POL-010 \u00a74.1 and POL-016 \u00a73.3 both address 'encryption_at_rest' in different scopes ('confidential_restricted_data' vs 'general') without contradicting each other. Related but not duplicative.",
+      "color": "#2F6F62",
+      "source": "POL-010-4.1-o1",
+      "target": "POL-016-3.3-o3"
+    },
+    {
+      "relationship": "COMPLEMENTARY",
+      "confidence": 0.78,
+      "explanation": "POL-011 \u00a73.1 and POL-012 \u00a75.1 both govern 'logging_monitoring', applying to a different scope ('production_systems' vs 'general'). One of them defines an authorized process/exception: \"if required for forensic isolation, provided the exception is documented in the incident ticket and reviewed within 24 hours by the CISO.\". This reads as a reconciled carve-out rather than a competing baseline rule \u2014 confirm the exception process is still active.",
+      "color": "#2F6F62",
+      "source": "POL-011-3.1-o1",
+      "target": "POL-012-5.1-o1"
+    },
+    {
+      "relationship": "COMPLEMENTARY",
+      "confidence": 0.82,
+      "explanation": "POL-012 carves out a scoped exception to POL-011's 'logging_monitoring' requirement for 'general' rather than contradicting it outright. POL-011 \u00a73.1 applies to 'general'; POL-012 \u00a75.1 narrows this to 'general', conditioned on: \"if required for forensic isolation, provided the exception is documented in the incident ticket and reviewed within 24 hours by the CISO.\". This reads as an authorized carve-out, not an unreconciled conflict \u2014 but confirm the exception is still actively enforced.",
+      "color": "#2F6F62",
+      "source": "POL-011-3.1-o2",
+      "target": "POL-012-5.1-o1"
+    },
+    {
+      "relationship": "CONFLICT",
+      "confidence": 0.74,
+      "explanation": "POL-013 \u00a73.1 ('Multi-factor authentication (MFA) must be enforced for all privileged and administrative accounts on all systems, with no exceptions.') requires 'mfa', while POL-014 \u00a73.1 ('The legacy administrative console for on-prem systems may be accessed using a strong password alone; MFA is not required for these consoles due to compatibility limitations with the legacy authentication module.') prohibits or exempts the same obligation. Scopes differ ('privileged_accounts' vs 'legacy_admin_console') but no exception clause reconciles them \u2014 this looks like an unaddressed gap rather than an intentional carve-out. These are both active, approved policies.",
+      "color": "#B3261E",
+      "source": "POL-013-3.1-o1",
+      "target": "POL-014-3.1-o1"
+    },
+    {
+      "relationship": "COMPLEMENTARY",
+      "confidence": 0.82,
+      "explanation": "POL-017 carves out a scoped exception to POL-016's 'backup' requirement for 'cloud_accounts' rather than contradicting it outright. POL-016 \u00a73.1 applies to 'production_systems'; POL-017 \u00a74.1 narrows this to 'cloud_accounts', conditioned on: \"provided replication is verified quarterly and covers all Restricted-tier data.\". This reads as an authorized carve-out, not an unreconciled conflict \u2014 but confirm the exception is still actively enforced.",
+      "color": "#2F6F62",
+      "source": "POL-016-3.1-o1",
+      "target": "POL-017-4.1-o1"
+    },
+    {
+      "relationship": "COMPLEMENTARY",
+      "confidence": 0.82,
+      "explanation": "POL-017 carves out a scoped exception to POL-016's 'backup' requirement for 'cloud_accounts' rather than contradicting it outright. POL-016 \u00a73.2 applies to 'general'; POL-017 \u00a74.1 narrows this to 'cloud_accounts', conditioned on: \"provided replication is verified quarterly and covers all Restricted-tier data.\". This reads as an authorized carve-out, not an unreconciled conflict \u2014 but confirm the exception is still actively enforced.",
+      "color": "#2F6F62",
+      "source": "POL-016-3.2-o2",
+      "target": "POL-017-4.1-o1"
+    }
+  ],
+  "meta": {
+    "total_obligations": 56,
+    "obligations_in_graph": 38,
+    "total_edges": 48
+  }
+}

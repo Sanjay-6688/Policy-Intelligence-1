@@ -1,0 +1,11 @@
+flask
+networkx
+numpy
+scikit-learn
+python-frontmatter
+gunicorn
+
+# Optional - only needed for LIVE mode with these specific providers.
+# Groq and Gemini use plain HTTP (stdlib urllib) and need no extra package.
+# anthropic>=0.34.0
+# openai>=1.40.0

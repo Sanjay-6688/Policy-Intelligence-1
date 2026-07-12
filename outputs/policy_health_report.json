@@ -1,0 +1,1198 @@
+{
+  "generated_at": "2026-07-12T13:05:30Z",
+  "mode": "offline",
+  "model": "offline-heuristic-v1",
+  "as_of_date": "2025-06-01",
+  "summary": {
+    "policies_analyzed": 17,
+    "obligations_extracted": 56,
+    "candidate_pairs_evaluated": 57,
+    "relationships": {
+      "CONFLICT": 8,
+      "REDUNDANT": 8,
+      "COMPLEMENTARY": 32,
+      "UNRELATED": 9
+    },
+    "relationships_deduped": {
+      "CONFLICT": 6,
+      "REDUNDANT": 6,
+      "COMPLEMENTARY": 24
+    },
+    "policies_stale_or_critical": 13,
+    "runtime_seconds": 0.04
+  },
+  "top_conflicts": [
+    {
+      "pair_id": "POL-001-3.1-o1__POL-002-5.2-o4",
+      "obligation_a_id": "POL-001-3.1-o1",
+      "obligation_b_id": "POL-002-5.2-o4",
+      "policy_a": "POL-001",
+      "policy_b": "POL-002",
+      "section_a": "3.1",
+      "section_b": "5.2",
+      "text_a": "All employees must rotate passwords every 90 days for all corporate accounts, including cloud-hosted systems.",
+      "text_b": "Forced password rotation is deprecated as a control in favor of MFA and will not be required for cloud-hosted systems.",
+      "topic": "password_rotation",
+      "relationship": "CONFLICT",
+      "confidence": 0.88,
+      "explanation": "POL-001 \u00a73.1 ('All employees must rotate passwords every 90 days for all corporate accounts, including cloud-hosted systems.') requires 'password_rotation', while POL-002 \u00a75.2 ('Forced password rotation is deprecated as a control in favor of MFA and will not be required for cloud-hosted systems.') prohibits or exempts the same obligation. Both apply to overlapping scope ('cloud_accounts' vs 'cloud_accounts'). These are both active, approved policies.",
+      "similarity": 0.2421,
+      "match_reason": "both",
+      "controls": [
+        "COBIT 2019 APO03 (Maintain Policy Framework)",
+        "ISO 27001 A.5.1 (Policies for Information Security)",
+        "NIST SP 800-53 IA-5 (Authenticator Management)"
+      ],
+      "severity": "HIGH"
+    },
+    {
+      "pair_id": "POL-005-3.1-o1__POL-006-4.2-o2",
+      "obligation_a_id": "POL-005-3.1-o1",
+      "obligation_b_id": "POL-006-4.2-o2",
+      "policy_a": "POL-005",
+      "policy_b": "POL-006",
+      "section_a": "3.1",
+      "section_b": "4.2",
+      "text_a": "Financial and transactional records must be retained for a minimum of 7 years from the date of creation, in accordance with SOX requirements.",
+      "text_b": "Personal data must not be retained longer than necessary for the purpose for which it was collected.",
+      "topic": "data_retention",
+      "relationship": "CONFLICT",
+      "confidence": 0.88,
+      "explanation": "POL-005 \u00a73.1 ('Financial and transactional records must be retained for a minimum of 7 years from the date of creation, in accordance with SOX requirements.') requires 'data_retention', while POL-006 \u00a74.2 ('Personal data must not be retained longer than necessary for the purpose for which it was collected.') prohibits or exempts the same obligation. Both apply to overlapping scope ('general' vs 'general'). These are both active, approved policies.",
+      "similarity": 0.1394,
+      "match_reason": "both",
+      "controls": [
+        "COBIT 2019 APO03 (Maintain Policy Framework)",
+        "GDPR Article 5 (Storage Limitation)",
+        "ISO 27001 A.5.1 (Policies for Information Security)",
+        "SOX \u00a7802"
+      ],
+      "severity": "HIGH"
+    },
+    {
+      "pair_id": "POL-005-3.2-o2__POL-011-3.2-o3",
+      "obligation_a_id": "POL-005-3.2-o2",
+      "obligation_b_id": "POL-011-3.2-o3",
+      "policy_a": "POL-005",
+      "policy_b": "POL-011",
+      "section_a": "3.2",
+      "section_b": "3.2",
+      "text_a": "Security and access audit logs must be retained for a minimum of 3 years.",
+      "text_b": "Log data must be retained for a minimum of 1 year in an immutable store.",
+      "topic": "log_retention",
+      "relationship": "CONFLICT",
+      "confidence": 0.8,
+      "explanation": "POL-005 \u00a73.2 specifies '3_years' while POL-011 \u00a73.2 specifies '1_years' for the same 'log_retention' obligation and overlapping scope ('general'). These parameters cannot both be satisfied simultaneously.",
+      "similarity": 0.3027,
+      "match_reason": "both",
+      "controls": [
+        "COBIT 2019 APO03 (Maintain Policy Framework)",
+        "ISO 27001 A.5.1 (Policies for Information Security)",
+        "NIST SP 800-53 AU-11 (Audit Record Retention)"
+      ],
+      "severity": "HIGH"
+    },
+    {
+      "pair_id": "POL-007-3.2-o3__POL-009-3.2-o3",
+      "obligation_a_id": "POL-007-3.2-o3",
+      "obligation_b_id": "POL-009-3.2-o3",
+      "policy_a": "POL-007",
+      "policy_b": "POL-009",
+      "section_a": "3.2",
+      "section_b": "3.2",
+      "text_a": "TLS 1.0 and SHA-1 remain an approved, recommended fallback for backward compatibility with legacy vendor appliances until those appliances are decommissioned.",
+      "text_b": "TLS 1.0 and TLS 1.1 are prohibited for any new system.",
+      "topic": "encryption_in_transit",
+      "relationship": "CONFLICT",
+      "confidence": 0.74,
+      "explanation": "POL-007 \u00a73.2 ('TLS 1.0 and SHA-1 remain an approved, recommended fallback for backward compatibility with legacy vendor appliances until those appliances are decommissioned.') requires 'encryption_in_transit', while POL-009 \u00a73.2 ('TLS 1.0 and TLS 1.1 are prohibited for any new system.') prohibits or exempts the same obligation. Scopes differ ('vendors' vs 'general') but no exception clause reconciles them \u2014 this looks like an unaddressed gap rather than an intentional carve-out. These are both active, approved policies.",
+      "similarity": 0.2429,
+      "match_reason": "both",
+      "controls": [
+        "COBIT 2019 APO03 (Maintain Policy Framework)",
+        "GDPR Article 32",
+        "ISO 27001 A.5.1 (Policies for Information Security)",
+        "NIST SP 800-53 SC-8 (Transmission Confidentiality and Integrity)"
+      ],
+      "severity": "HIGH"
+    },
+    {
+      "pair_id": "POL-013-3.1-o1__POL-014-3.1-o1",
+      "obligation_a_id": "POL-013-3.1-o1",
+      "obligation_b_id": "POL-014-3.1-o1",
+      "policy_a": "POL-013",
+      "policy_b": "POL-014",
+      "section_a": "3.1",
+      "section_b": "3.1",
+      "text_a": "Multi-factor authentication (MFA) must be enforced for all privileged and administrative accounts on all systems, with no exceptions.",
+      "text_b": "The legacy administrative console for on-prem systems may be accessed using a strong password alone; MFA is not required for these consoles due to compatibility limitations with the legacy authentication module.",
+      "topic": "mfa",
+      "relationship": "CONFLICT",
+      "confidence": 0.74,
+      "explanation": "POL-013 \u00a73.1 ('Multi-factor authentication (MFA) must be enforced for all privileged and administrative accounts on all systems, with no exceptions.') requires 'mfa', while POL-014 \u00a73.1 ('The legacy administrative console for on-prem systems may be accessed using a strong password alone; MFA is not required for these consoles due to compatibility limitations with the legacy authentication module.') prohibits or exempts the same obligation. Scopes differ ('privileged_accounts' vs 'legacy_admin_console') but no exception clause reconciles them \u2014 this looks like an unaddressed gap rather than an intentional carve-out. These are both active, approved policies.",
+      "similarity": 0.2199,
+      "match_reason": "both",
+      "controls": [
+        "COBIT 2019 APO03 (Maintain Policy Framework)",
+        "ISO 27001 A.5.1 (Policies for Information Security)",
+        "NIST SP 800-53 IA-2 (Identification and Authentication)"
+      ],
+      "severity": "HIGH"
+    },
+    {
+      "pair_id": "POL-002-5.2-o3__POL-014-3.1-o1",
+      "obligation_a_id": "POL-002-5.2-o3",
+      "obligation_b_id": "POL-014-3.1-o1",
+      "policy_a": "POL-002",
+      "policy_b": "POL-014",
+      "section_a": "5.2",
+      "section_b": "3.1",
+      "text_a": "Instead, multi-factor authentication (MFA) must be enforced on all cloud accounts as the primary defense against credential compromise.",
+      "text_b": "The legacy administrative console for on-prem systems may be accessed using a strong password alone; MFA is not required for these consoles due to compatibility limitations with the legacy authentication module.",
+      "topic": "mfa",
+      "relationship": "CONFLICT",
+      "confidence": 0.74,
+      "explanation": "POL-002 \u00a75.2 ('Instead, multi-factor authentication (MFA) must be enforced on all cloud accounts as the primary defense against credential compromise.') requires 'mfa', while POL-014 \u00a73.1 ('The legacy administrative console for on-prem systems may be accessed using a strong password alone; MFA is not required for these consoles due to compatibility limitations with the legacy authentication module.') prohibits or exempts the same obligation. Scopes differ ('cloud_accounts' vs 'legacy_admin_console') but no exception clause reconciles them \u2014 this looks like an unaddressed gap rather than an intentional carve-out. These are both active, approved policies.",
+      "similarity": 0.1588,
+      "match_reason": "both",
+      "controls": [
+        "COBIT 2019 APO03 (Maintain Policy Framework)",
+        "ISO 27001 A.5.1 (Policies for Information Security)",
+        "NIST SP 800-53 IA-2 (Identification and Authentication)"
+      ],
+      "severity": "HIGH"
+    }
+  ],
+  "top_redundancies": [
+    {
+      "pair_id": "POL-009-3.1-o1__POL-010-4.1-o1",
+      "obligation_a_id": "POL-009-3.1-o1",
+      "obligation_b_id": "POL-010-4.1-o1",
+      "policy_a": "POL-009",
+      "policy_b": "POL-010",
+      "section_a": "3.1",
+      "section_b": "4.1",
+      "text_a": "All Confidential and Restricted data must be encrypted at rest using AES-256 or stronger.",
+      "text_b": "All cloud object and block storage containing Confidential or Restricted data must be encrypted at rest using AES-256 encryption.",
+      "topic": "encryption_at_rest",
+      "relationship": "REDUNDANT",
+      "confidence": 0.8,
+      "explanation": "POL-009 \u00a73.1 and POL-010 \u00a74.1 impose the same 'encryption_at_rest' obligation ('mandatory') on the same scope ('confidential_restricted_data') in different wording. Consider consolidating ownership or cross-referencing one policy from the other to reduce maintenance burden.",
+      "similarity": 0.6109,
+      "match_reason": "both",
+      "controls": [
+        "COBIT 2019 APO03 (Maintain Policy Framework)",
+        "GDPR Article 32",
+        "NIST SP 800-53 SC-28 (Protection of Information at Rest)"
+      ],
+      "severity": "MEDIUM"
+    },
+    {
+      "pair_id": "POL-004-3.2-o2__POL-009-3.1-o1",
+      "obligation_a_id": "POL-004-3.2-o2",
+      "obligation_b_id": "POL-009-3.1-o1",
+      "policy_a": "POL-004",
+      "policy_b": "POL-009",
+      "section_a": "3.2",
+      "section_b": "3.1",
+      "text_a": "Confidential and Restricted data must be encrypted at rest using industry-standard encryption (minimum AES-256) and in transit using TLS 1.2 or higher.",
+      "text_b": "All Confidential and Restricted data must be encrypted at rest using AES-256 or stronger.",
+      "topic": "encryption_at_rest",
+      "relationship": "REDUNDANT",
+      "confidence": 0.8,
+      "explanation": "POL-004 \u00a73.2 and POL-009 \u00a73.1 impose the same 'encryption_at_rest' obligation ('mandatory') on the same scope ('confidential_restricted_data') in different wording. Consider consolidating ownership or cross-referencing one policy from the other to reduce maintenance burden.",
+      "similarity": 0.5818,
+      "match_reason": "both",
+      "controls": [
+        "COBIT 2019 APO03 (Maintain Policy Framework)",
+        "GDPR Article 32",
+        "NIST SP 800-53 SC-28 (Protection of Information at Rest)"
+      ],
+      "severity": "MEDIUM"
+    },
+    {
+      "pair_id": "POL-004-3.2-o2__POL-010-4.1-o1",
+      "obligation_a_id": "POL-004-3.2-o2",
+      "obligation_b_id": "POL-010-4.1-o1",
+      "policy_a": "POL-004",
+      "policy_b": "POL-010",
+      "section_a": "3.2",
+      "section_b": "4.1",
+      "text_a": "Confidential and Restricted data must be encrypted at rest using industry-standard encryption (minimum AES-256) and in transit using TLS 1.2 or higher.",
+      "text_b": "All cloud object and block storage containing Confidential or Restricted data must be encrypted at rest using AES-256 encryption.",
+      "topic": "encryption_at_rest",
+      "relationship": "REDUNDANT",
+      "confidence": 0.8,
+      "explanation": "POL-004 \u00a73.2 and POL-010 \u00a74.1 impose the same 'encryption_at_rest' obligation ('mandatory') on the same scope ('confidential_restricted_data') in different wording. Consider consolidating ownership or cross-referencing one policy from the other to reduce maintenance burden.",
+      "similarity": 0.4479,
+      "match_reason": "both",
+      "controls": [
+        "COBIT 2019 APO03 (Maintain Policy Framework)",
+        "GDPR Article 32",
+        "NIST SP 800-53 SC-28 (Protection of Information at Rest)"
+      ],
+      "severity": "MEDIUM"
+    },
+    {
+      "pair_id": "POL-002-5.4-o7__POL-007-3.3-o4",
+      "obligation_a_id": "POL-002-5.4-o7",
+      "obligation_b_id": "POL-007-3.3-o4",
+      "policy_a": "POL-002",
+      "policy_b": "POL-007",
+      "section_a": "5.4",
+      "section_b": "3.3",
+      "text_a": "Security groups and equivalent network controls must default to deny-all inbound, with exceptions requiring documented business justification and expiration date.",
+      "text_b": "All inbound firewall rules must be reviewed quarterly and documented with business justification.",
+      "topic": "firewall_network",
+      "relationship": "REDUNDANT",
+      "confidence": 0.8,
+      "explanation": "POL-002 \u00a75.4 and POL-007 \u00a73.3 impose the same 'firewall_network' obligation ('mandatory') on the same scope ('general') in different wording. Consider consolidating ownership or cross-referencing one policy from the other to reduce maintenance burden.",
+      "similarity": 0.3183,
+      "match_reason": "both",
+      "controls": [
+        "CIS Control 12 (Network Infrastructure)",
+        "COBIT 2019 APO03 (Maintain Policy Framework)",
+        "NIST SP 800-53 SC-7 (Boundary Protection)"
+      ],
+      "severity": "MEDIUM"
+    },
+    {
+      "pair_id": "POL-002-5.3-o6__POL-011-3.1-o2",
+      "obligation_a_id": "POL-002-5.3-o6",
+      "obligation_b_id": "POL-011-3.1-o2",
+      "policy_a": "POL-002",
+      "policy_b": "POL-011",
+      "section_a": "5.3",
+      "section_b": "3.1",
+      "text_a": "Logging must not be disabled outside of an approved, time-boxed exception under the Incident Response Policy.",
+      "text_b": "Logging must not be manually disabled by an engineer for debugging or any other ad hoc purpose.",
+      "topic": "logging_monitoring",
+      "relationship": "REDUNDANT",
+      "confidence": 0.8,
+      "explanation": "POL-002 \u00a75.3 and POL-011 \u00a73.1 impose the same 'logging_monitoring' obligation ('prohibited') on the same scope ('general') in different wording. Consider consolidating ownership or cross-referencing one policy from the other to reduce maintenance burden.",
+      "similarity": 0.2161,
+      "match_reason": "both",
+      "controls": [
+        "COBIT 2019 APO03 (Maintain Policy Framework)",
+        "NIST SP 800-53 AU-2 (Audit Events)",
+        "NIST SP 800-53 SI-4 (System Monitoring)"
+      ],
+      "severity": "MEDIUM"
+    },
+    {
+      "pair_id": "POL-009-3.3-o4__POL-016-3.3-o3",
+      "obligation_a_id": "POL-009-3.3-o4",
+      "obligation_b_id": "POL-016-3.3-o3",
+      "policy_a": "POL-009",
+      "policy_b": "POL-016",
+      "section_a": "3.3",
+      "section_b": "3.3",
+      "text_a": "Encryption keys must be rotated at least annually and stored in an approved key management system (KMS/HSM).",
+      "text_b": "Backup media must be encrypted at rest.",
+      "topic": "encryption_at_rest",
+      "relationship": "REDUNDANT",
+      "confidence": 0.8,
+      "explanation": "POL-009 \u00a73.3 and POL-016 \u00a73.3 impose the same 'encryption_at_rest' obligation ('mandatory') on the same scope ('general') in different wording. Consider consolidating ownership or cross-referencing one policy from the other to reduce maintenance burden.",
+      "similarity": 0.1107,
+      "match_reason": "same_topic",
+      "controls": [
+        "COBIT 2019 APO03 (Maintain Policy Framework)",
+        "GDPR Article 32",
+        "NIST SP 800-53 SC-28 (Protection of Information at Rest)"
+      ],
+      "severity": "MEDIUM"
+    }
+  ],
+  "top_complementary": [
+    {
+      "pair_id": "POL-016-3.2-o2__POL-017-4.1-o1",
+      "obligation_a_id": "POL-016-3.2-o2",
+      "obligation_b_id": "POL-017-4.1-o1",
+      "policy_a": "POL-016",
+      "policy_b": "POL-017",
+      "section_a": "3.2",
+      "section_b": "4.1",
+      "text_a": "Backup restoration must be tested quarterly.",
+      "text_b": "Cloud-hosted systems using managed multi-region replication (e.g., S3 cross-region replication, Azure geo-redundant storage) are exempt from the on-premises backup requirement defined in the Data Backup Policy, provided replication is verified quarterly and covers all Restricted-tier data.",
+      "topic": "backup",
+      "relationship": "COMPLEMENTARY",
+      "confidence": 0.82,
+      "explanation": "POL-017 carves out a scoped exception to POL-016's 'backup' requirement for 'cloud_accounts' rather than contradicting it outright. POL-016 \u00a73.2 applies to 'general'; POL-017 \u00a74.1 narrows this to 'cloud_accounts', conditioned on: \"provided replication is verified quarterly and covers all Restricted-tier data.\". This reads as an authorized carve-out, not an unreconciled conflict \u2014 but confirm the exception is still actively enforced.",
+      "similarity": 0.211,
+      "match_reason": "both",
+      "controls": [
+        "NIST SP 800-53 CP-9 (System Backup)"
+      ],
+      "severity": "INFO"
+    },
+    {
+      "pair_id": "POL-002-5.3-o6__POL-012-5.1-o1",
+      "obligation_a_id": "POL-002-5.3-o6",
+      "obligation_b_id": "POL-012-5.1-o1",
+      "policy_a": "POL-002",
+      "policy_b": "POL-012",
+      "section_a": "5.3",
+      "section_b": "5.1",
+      "text_a": "Logging must not be disabled outside of an approved, time-boxed exception under the Incident Response Policy.",
+      "text_b": "During an active, declared security incident, the Incident Commander may authorize temporary suspension of specific logging or monitoring controls for a maximum of 4 hours if required for forensic isolation, provided the exception is documented in the incident ticket and reviewed within 24 hours by the CISO.",
+      "topic": "logging_monitoring",
+      "relationship": "COMPLEMENTARY",
+      "confidence": 0.82,
+      "explanation": "POL-012 carves out a scoped exception to POL-002's 'logging_monitoring' requirement for 'general' rather than contradicting it outright. POL-002 \u00a75.3 applies to 'general'; POL-012 \u00a75.1 narrows this to 'general', conditioned on: \"if required for forensic isolation, provided the exception is documented in the incident ticket and reviewed within 24 hours by the CISO.\". This reads as an authorized carve-out, not an unreconciled conflict \u2014 but confirm the exception is still actively enforced.",
+      "similarity": 0.155,
+      "match_reason": "both",
+      "controls": [
+        "NIST SP 800-53 AU-2 (Audit Events)",
+        "NIST SP 800-53 SI-4 (System Monitoring)"
+      ],
+      "severity": "INFO"
+    },
+    {
+      "pair_id": "POL-007-3.1-o1__POL-008-2.1-o1",
+      "obligation_a_id": "POL-007-3.1-o1",
+      "obligation_b_id": "POL-008-2.1-o1",
+      "policy_a": "POL-007",
+      "policy_b": "POL-008",
+      "section_a": "3.1",
+      "section_b": "2.1",
+      "text_a": "All employees must use the corporate VPN when accessing internal systems remotely.",
+      "text_b": "CI/CD pipelines are exempt from the corporate VPN requirement defined in the Network Security Policy when connecting to deployment targets, provided that connections are authenticated via short-lived, scoped service credentials and originate from an allow-listed CI/CD IP range.",
+      "topic": "vpn_remote_access",
+      "relationship": "COMPLEMENTARY",
+      "confidence": 0.82,
+      "explanation": "POL-008 carves out a scoped exception to POL-007's 'vpn_remote_access' requirement for 'cicd_pipelines' rather than contradicting it outright. POL-007 \u00a73.1 applies to 'all_employees'; POL-008 \u00a72.1 narrows this to 'cicd_pipelines', conditioned on: \"provided that connections are authenticated via short-lived, scoped service credentials and originate from an allow-listed CI/CD IP range.\". This reads as an authorized carve-out, not an unreconciled conflict \u2014 but confirm the exception is still actively enforced.",
+      "similarity": 0.1425,
+      "match_reason": "both",
+      "controls": [
+        "NIST SP 800-53 AC-17 (Remote Access)"
+      ],
+      "severity": "INFO"
+    },
+    {
+      "pair_id": "POL-011-3.1-o2__POL-012-5.1-o1",
+      "obligation_a_id": "POL-011-3.1-o2",
+      "obligation_b_id": "POL-012-5.1-o1",
+      "policy_a": "POL-011",
+      "policy_b": "POL-012",
+      "section_a": "3.1",
+      "section_b": "5.1",
+      "text_a": "Logging must not be manually disabled by an engineer for debugging or any other ad hoc purpose.",
+      "text_b": "During an active, declared security incident, the Incident Commander may authorize temporary suspension of specific logging or monitoring controls for a maximum of 4 hours if required for forensic isolation, provided the exception is documented in the incident ticket and reviewed within 24 hours by the CISO.",
+      "topic": "logging_monitoring",
+      "relationship": "COMPLEMENTARY",
+      "confidence": 0.82,
+      "explanation": "POL-012 carves out a scoped exception to POL-011's 'logging_monitoring' requirement for 'general' rather than contradicting it outright. POL-011 \u00a73.1 applies to 'general'; POL-012 \u00a75.1 narrows this to 'general', conditioned on: \"if required for forensic isolation, provided the exception is documented in the incident ticket and reviewed within 24 hours by the CISO.\". This reads as an authorized carve-out, not an unreconciled conflict \u2014 but confirm the exception is still actively enforced.",
+      "similarity": 0.0735,
+      "match_reason": "same_topic",
+      "controls": [
+        "NIST SP 800-53 AU-2 (Audit Events)",
+        "NIST SP 800-53 SI-4 (System Monitoring)"
+      ],
+      "severity": "INFO"
+    },
+    {
+      "pair_id": "POL-005-3.3-o3__POL-006-4.1-o1",
+      "obligation_a_id": "POL-005-3.3-o3",
+      "obligation_b_id": "POL-006-4.1-o1",
+      "policy_a": "POL-005",
+      "policy_b": "POL-006",
+      "section_a": "3.3",
+      "section_b": "4.1",
+      "text_a": "Records must be securely destroyed only after the applicable retention period has elapsed and only with sign-off from Legal.",
+      "text_b": "Upon a valid request, personal data of an EU data subject must be deleted within 30 days, except where the organization is subject to an overriding legal retention obligation.",
+      "topic": "data_retention",
+      "relationship": "COMPLEMENTARY",
+      "confidence": 0.78,
+      "explanation": "POL-005 \u00a73.3 and POL-006 \u00a74.1 both govern 'data_retention', applying to a different scope ('general' vs 'eu_data_subjects'). One of them defines an authorized process/exception: \"except where the organization is subject to an overriding legal retention obligation.\". This reads as a reconciled carve-out rather than a competing baseline rule \u2014 confirm the exception process is still active.",
+      "similarity": 0.134,
+      "match_reason": "both",
+      "controls": [
+        "GDPR Article 5 (Storage Limitation)",
+        "SOX \u00a7802"
+      ],
+      "severity": "INFO"
+    },
+    {
+      "pair_id": "POL-002-5.3-o5__POL-011-3.1-o1",
+      "obligation_a_id": "POL-002-5.3-o5",
+      "obligation_b_id": "POL-011-3.1-o1",
+      "policy_a": "POL-002",
+      "policy_b": "POL-011",
+      "section_a": "5.3",
+      "section_b": "3.1",
+      "text_a": "CloudTrail (or equivalent audit logging) must be enabled at all times on every account and region.",
+      "text_b": "Audit logging (including CloudTrail or equivalent) must remain enabled at all times on all production systems.",
+      "topic": "logging_monitoring",
+      "relationship": "COMPLEMENTARY",
+      "confidence": 0.65,
+      "explanation": "POL-002 \u00a75.3 and POL-011 \u00a73.1 both address 'logging_monitoring' in different scopes ('general' vs 'production_systems') without contradicting each other. Related but not duplicative.",
+      "similarity": 0.5052,
+      "match_reason": "both",
+      "controls": [
+        "NIST SP 800-53 AU-2 (Audit Events)",
+        "NIST SP 800-53 SI-4 (System Monitoring)"
+      ],
+      "severity": "INFO"
+    },
+    {
+      "pair_id": "POL-002-5.2-o3__POL-013-3.1-o1",
+      "obligation_a_id": "POL-002-5.2-o3",
+      "obligation_b_id": "POL-013-3.1-o1",
+      "policy_a": "POL-002",
+      "policy_b": "POL-013",
+      "section_a": "5.2",
+      "section_b": "3.1",
+      "text_a": "Instead, multi-factor authentication (MFA) must be enforced on all cloud accounts as the primary defense against credential compromise.",
+      "text_b": "Multi-factor authentication (MFA) must be enforced for all privileged and administrative accounts on all systems, with no exceptions.",
+      "topic": "mfa",
+      "relationship": "COMPLEMENTARY",
+      "confidence": 0.65,
+      "explanation": "POL-002 \u00a75.2 and POL-013 \u00a73.1 both address 'mfa' in different scopes ('cloud_accounts' vs 'privileged_accounts') without contradicting each other. Related but not duplicative.",
+      "similarity": 0.4968,
+      "match_reason": "both",
+      "controls": [
+        "NIST SP 800-53 IA-2 (Identification and Authentication)"
+      ],
+      "severity": "INFO"
+    },
+    {
+      "pair_id": "POL-002-5.1-o1__POL-010-4.1-o1",
+      "obligation_a_id": "POL-002-5.1-o1",
+      "obligation_b_id": "POL-010-4.1-o1",
+      "policy_a": "POL-002",
+      "policy_b": "POL-010",
+      "section_a": "5.1",
+      "section_b": "4.1",
+      "text_a": "All cloud-hosted data stores must use AES-256 encryption at rest.",
+      "text_b": "All cloud object and block storage containing Confidential or Restricted data must be encrypted at rest using AES-256 encryption.",
+      "topic": "encryption_at_rest",
+      "relationship": "COMPLEMENTARY",
+      "confidence": 0.65,
+      "explanation": "POL-002 \u00a75.1 and POL-010 \u00a74.1 both address 'encryption_at_rest' in different scopes ('cloud_accounts' vs 'confidential_restricted_data') without contradicting each other. Related but not duplicative.",
+      "similarity": 0.3894,
+      "match_reason": "both",
+      "controls": [
+        "GDPR Article 32",
+        "NIST SP 800-53 SC-28 (Protection of Information at Rest)"
+      ],
+      "severity": "INFO"
+    },
+    {
+      "pair_id": "POL-009-3.1-o1__POL-016-3.3-o3",
+      "obligation_a_id": "POL-009-3.1-o1",
+      "obligation_b_id": "POL-016-3.3-o3",
+      "policy_a": "POL-009",
+      "policy_b": "POL-016",
+      "section_a": "3.1",
+      "section_b": "3.3",
+      "text_a": "All Confidential and Restricted data must be encrypted at rest using AES-256 or stronger.",
+      "text_b": "Backup media must be encrypted at rest.",
+      "topic": "encryption_at_rest",
+      "relationship": "COMPLEMENTARY",
+      "confidence": 0.65,
+      "explanation": "POL-009 \u00a73.1 and POL-016 \u00a73.3 both address 'encryption_at_rest' in different scopes ('confidential_restricted_data' vs 'general') without contradicting each other. Related but not duplicative.",
+      "similarity": 0.3153,
+      "match_reason": "both",
+      "controls": [
+        "GDPR Article 32",
+        "NIST SP 800-53 SC-28 (Protection of Information at Rest)"
+      ],
+      "severity": "INFO"
+    },
+    {
+      "pair_id": "POL-001-3.2-o2__POL-003-3.1-o1",
+      "obligation_a_id": "POL-001-3.2-o2",
+      "obligation_b_id": "POL-003-3.1-o1",
+      "policy_a": "POL-001",
+      "policy_b": "POL-003",
+      "section_a": "3.2",
+      "section_b": "3.1",
+      "text_a": "Passwords must be a minimum of 12 characters and include uppercase, lowercase, numeric, and special characters.",
+      "text_b": "Employees should use strong passwords and are encouraged to avoid writing down credentials.",
+      "topic": "password_hygiene",
+      "relationship": "COMPLEMENTARY",
+      "confidence": 0.65,
+      "explanation": "POL-001 \u00a73.2 and POL-003 \u00a73.1 both address 'password_hygiene' in different scopes ('general' vs 'general') without contradicting each other. Related but not duplicative.",
+      "similarity": 0.1418,
+      "match_reason": "both",
+      "controls": [],
+      "severity": "INFO"
+    },
+    {
+      "pair_id": "POL-002-5.1-o1__POL-009-3.1-o1",
+      "obligation_a_id": "POL-002-5.1-o1",
+      "obligation_b_id": "POL-009-3.1-o1",
+      "policy_a": "POL-002",
+      "policy_b": "POL-009",
+      "section_a": "5.1",
+      "section_b": "3.1",
+      "text_a": "All cloud-hosted data stores must use AES-256 encryption at rest.",
+      "text_b": "All Confidential and Restricted data must be encrypted at rest using AES-256 or stronger.",
+      "topic": "encryption_at_rest",
+      "relationship": "COMPLEMENTARY",
+      "confidence": 0.65,
+      "explanation": "POL-002 \u00a75.1 and POL-009 \u00a73.1 both address 'encryption_at_rest' in different scopes ('cloud_accounts' vs 'confidential_restricted_data') without contradicting each other. Related but not duplicative.",
+      "similarity": 0.3009,
+      "match_reason": "both",
+      "controls": [
+        "GDPR Article 32",
+        "NIST SP 800-53 SC-28 (Protection of Information at Rest)"
+      ],
+      "severity": "INFO"
+    },
+    {
+      "pair_id": "POL-003-3.2-o2__POL-004-3.2-o2",
+      "obligation_a_id": "POL-003-3.2-o2",
+      "obligation_b_id": "POL-004-3.2-o2",
+      "policy_a": "POL-003",
+      "policy_b": "POL-004",
+      "section_a": "3.2",
+      "section_b": "3.2",
+      "text_a": "All web traffic should be encrypted using TLS 1.0 or higher when accessing corporate resources remotely.",
+      "text_b": "Confidential and Restricted data must be encrypted at rest using industry-standard encryption (minimum AES-256) and in transit using TLS 1.2 or higher.",
+      "topic": "encryption_at_rest",
+      "relationship": "COMPLEMENTARY",
+      "confidence": 0.65,
+      "explanation": "POL-003 \u00a73.2 and POL-004 \u00a73.2 both address 'encryption_at_rest' in different scopes ('general' vs 'confidential_restricted_data') without contradicting each other. Related but not duplicative.",
+      "similarity": 0.2685,
+      "match_reason": "both",
+      "controls": [
+        "GDPR Article 32",
+        "NIST SP 800-53 SC-28 (Protection of Information at Rest)"
+      ],
+      "severity": "INFO"
+    },
+    {
+      "pair_id": "POL-010-4.1-o1__POL-016-3.3-o3",
+      "obligation_a_id": "POL-010-4.1-o1",
+      "obligation_b_id": "POL-016-3.3-o3",
+      "policy_a": "POL-010",
+      "policy_b": "POL-016",
+      "section_a": "4.1",
+      "section_b": "3.3",
+      "text_a": "All cloud object and block storage containing Confidential or Restricted data must be encrypted at rest using AES-256 encryption.",
+      "text_b": "Backup media must be encrypted at rest.",
+      "topic": "encryption_at_rest",
+      "relationship": "COMPLEMENTARY",
+      "confidence": 0.65,
+      "explanation": "POL-010 \u00a74.1 and POL-016 \u00a73.3 both address 'encryption_at_rest' in different scopes ('confidential_restricted_data' vs 'general') without contradicting each other. Related but not duplicative.",
+      "similarity": 0.2475,
+      "match_reason": "both",
+      "controls": [
+        "GDPR Article 32",
+        "NIST SP 800-53 SC-28 (Protection of Information at Rest)"
+      ],
+      "severity": "INFO"
+    },
+    {
+      "pair_id": "POL-002-5.1-o1__POL-004-3.2-o2",
+      "obligation_a_id": "POL-002-5.1-o1",
+      "obligation_b_id": "POL-004-3.2-o2",
+      "policy_a": "POL-002",
+      "policy_b": "POL-004",
+      "section_a": "5.1",
+      "section_b": "3.2",
+      "text_a": "All cloud-hosted data stores must use AES-256 encryption at rest.",
+      "text_b": "Confidential and Restricted data must be encrypted at rest using industry-standard encryption (minimum AES-256) and in transit using TLS 1.2 or higher.",
+      "topic": "encryption_at_rest",
+      "relationship": "COMPLEMENTARY",
+      "confidence": 0.65,
+      "explanation": "POL-002 \u00a75.1 and POL-004 \u00a73.2 both address 'encryption_at_rest' in different scopes ('cloud_accounts' vs 'confidential_restricted_data') without contradicting each other. Related but not duplicative.",
+      "similarity": 0.2464,
+      "match_reason": "both",
+      "controls": [
+        "GDPR Article 32",
+        "NIST SP 800-53 SC-28 (Protection of Information at Rest)"
+      ],
+      "severity": "INFO"
+    },
+    {
+      "pair_id": "POL-004-3.2-o2__POL-016-3.3-o3",
+      "obligation_a_id": "POL-004-3.2-o2",
+      "obligation_b_id": "POL-016-3.3-o3",
+      "policy_a": "POL-004",
+      "policy_b": "POL-016",
+      "section_a": "3.2",
+      "section_b": "3.3",
+      "text_a": "Confidential and Restricted data must be encrypted at rest using industry-standard encryption (minimum AES-256) and in transit using TLS 1.2 or higher.",
+      "text_b": "Backup media must be encrypted at rest.",
+      "topic": "encryption_at_rest",
+      "relationship": "COMPLEMENTARY",
+      "confidence": 0.65,
+      "explanation": "POL-004 \u00a73.2 and POL-016 \u00a73.3 both address 'encryption_at_rest' in different scopes ('confidential_restricted_data' vs 'general') without contradicting each other. Related but not duplicative.",
+      "similarity": 0.2242,
+      "match_reason": "both",
+      "controls": [
+        "GDPR Article 32",
+        "NIST SP 800-53 SC-28 (Protection of Information at Rest)"
+      ],
+      "severity": "INFO"
+    },
+    {
+      "pair_id": "POL-002-5.1-o1__POL-016-3.3-o3",
+      "obligation_a_id": "POL-002-5.1-o1",
+      "obligation_b_id": "POL-016-3.3-o3",
+      "policy_a": "POL-002",
+      "policy_b": "POL-016",
+      "section_a": "5.1",
+      "section_b": "3.3",
+      "text_a": "All cloud-hosted data stores must use AES-256 encryption at rest.",
+      "text_b": "Backup media must be encrypted at rest.",
+      "topic": "encryption_at_rest",
+      "relationship": "COMPLEMENTARY",
+      "confidence": 0.65,
+      "explanation": "POL-002 \u00a75.1 and POL-016 \u00a73.3 both address 'encryption_at_rest' in different scopes ('cloud_accounts' vs 'general') without contradicting each other. Related but not duplicative.",
+      "similarity": 0.1831,
+      "match_reason": "both",
+      "controls": [
+        "GDPR Article 32",
+        "NIST SP 800-53 SC-28 (Protection of Information at Rest)"
+      ],
+      "severity": "INFO"
+    },
+    {
+      "pair_id": "POL-003-3.2-o2__POL-016-3.3-o3",
+      "obligation_a_id": "POL-003-3.2-o2",
+      "obligation_b_id": "POL-016-3.3-o3",
+      "policy_a": "POL-003",
+      "policy_b": "POL-016",
+      "section_a": "3.2",
+      "section_b": "3.3",
+      "text_a": "All web traffic should be encrypted using TLS 1.0 or higher when accessing corporate resources remotely.",
+      "text_b": "Backup media must be encrypted at rest.",
+      "topic": "encryption_at_rest",
+      "relationship": "COMPLEMENTARY",
+      "confidence": 0.65,
+      "explanation": "POL-003 \u00a73.2 and POL-016 \u00a73.3 both address 'encryption_at_rest' in different scopes ('general' vs 'general') without contradicting each other. Related but not duplicative.",
+      "similarity": 0.1639,
+      "match_reason": "both",
+      "controls": [
+        "GDPR Article 32",
+        "NIST SP 800-53 SC-28 (Protection of Information at Rest)"
+      ],
+      "severity": "INFO"
+    },
+    {
+      "pair_id": "POL-007-3.2-o3__POL-009-3.2-o2",
+      "obligation_a_id": "POL-007-3.2-o3",
+      "obligation_b_id": "POL-009-3.2-o2",
+      "policy_a": "POL-007",
+      "policy_b": "POL-009",
+      "section_a": "3.2",
+      "section_b": "3.2",
+      "text_a": "TLS 1.0 and SHA-1 remain an approved, recommended fallback for backward compatibility with legacy vendor appliances until those appliances are decommissioned.",
+      "text_b": "All data in transit must use TLS 1.2 or higher.",
+      "topic": "encryption_in_transit",
+      "relationship": "COMPLEMENTARY",
+      "confidence": 0.65,
+      "explanation": "POL-007 \u00a73.2 and POL-009 \u00a73.2 both address 'encryption_in_transit' in different scopes ('vendors' vs 'general') without contradicting each other. Related but not duplicative.",
+      "similarity": 0.1617,
+      "match_reason": "both",
+      "controls": [
+        "GDPR Article 32",
+        "NIST SP 800-53 SC-8 (Transmission Confidentiality and Integrity)"
+      ],
+      "severity": "INFO"
+    },
+    {
+      "pair_id": "POL-003-3.2-o2__POL-009-3.1-o1",
+      "obligation_a_id": "POL-003-3.2-o2",
+      "obligation_b_id": "POL-009-3.1-o1",
+      "policy_a": "POL-003",
+      "policy_b": "POL-009",
+      "section_a": "3.2",
+      "section_b": "3.1",
+      "text_a": "All web traffic should be encrypted using TLS 1.0 or higher when accessing corporate resources remotely.",
+      "text_b": "All Confidential and Restricted data must be encrypted at rest using AES-256 or stronger.",
+      "topic": "encryption_at_rest",
+      "relationship": "COMPLEMENTARY",
+      "confidence": 0.65,
+      "explanation": "POL-003 \u00a73.2 and POL-009 \u00a73.1 both address 'encryption_at_rest' in different scopes ('general' vs 'confidential_restricted_data') without contradicting each other. Related but not duplicative.",
+      "similarity": 0.1611,
+      "match_reason": "both",
+      "controls": [
+        "GDPR Article 32",
+        "NIST SP 800-53 SC-28 (Protection of Information at Rest)"
+      ],
+      "severity": "INFO"
+    },
+    {
+      "pair_id": "POL-002-5.2-o4__POL-014-3.1-o1",
+      "obligation_a_id": "POL-002-5.2-o4",
+      "obligation_b_id": "POL-014-3.1-o1",
+      "policy_a": "POL-002",
+      "policy_b": "POL-014",
+      "section_a": "5.2",
+      "section_b": "3.1",
+      "text_a": "Forced password rotation is deprecated as a control in favor of MFA and will not be required for cloud-hosted systems.",
+      "text_b": "The legacy administrative console for on-prem systems may be accessed using a strong password alone; MFA is not required for these consoles due to compatibility limitations with the legacy authentication module.",
+      "topic": "password_rotation/mfa",
+      "relationship": "COMPLEMENTARY",
+      "confidence": 0.65,
+      "explanation": "POL-002 \u00a75.2 and POL-014 \u00a73.1 both address 'password_rotation/mfa' in different scopes ('cloud_accounts' vs 'legacy_admin_console') without contradicting each other. Related but not duplicative.",
+      "similarity": 0.1443,
+      "match_reason": "text_similarity",
+      "controls": [
+        "NIST SP 800-53 IA-2 (Identification and Authentication)",
+        "NIST SP 800-53 IA-5 (Authenticator Management)"
+      ],
+      "severity": "INFO"
+    },
+    {
+      "pair_id": "POL-003-3.2-o2__POL-010-4.1-o1",
+      "obligation_a_id": "POL-003-3.2-o2",
+      "obligation_b_id": "POL-010-4.1-o1",
+      "policy_a": "POL-003",
+      "policy_b": "POL-010",
+      "section_a": "3.2",
+      "section_b": "4.1",
+      "text_a": "All web traffic should be encrypted using TLS 1.0 or higher when accessing corporate resources remotely.",
+      "text_b": "All cloud object and block storage containing Confidential or Restricted data must be encrypted at rest using AES-256 encryption.",
+      "topic": "encryption_at_rest",
+      "relationship": "COMPLEMENTARY",
+      "confidence": 0.65,
+      "explanation": "POL-003 \u00a73.2 and POL-010 \u00a74.1 both address 'encryption_at_rest' in different scopes ('general' vs 'confidential_restricted_data') without contradicting each other. Related but not duplicative.",
+      "similarity": 0.1265,
+      "match_reason": "both",
+      "controls": [
+        "GDPR Article 32",
+        "NIST SP 800-53 SC-28 (Protection of Information at Rest)"
+      ],
+      "severity": "INFO"
+    },
+    {
+      "pair_id": "POL-009-3.3-o4__POL-010-4.1-o1",
+      "obligation_a_id": "POL-009-3.3-o4",
+      "obligation_b_id": "POL-010-4.1-o1",
+      "policy_a": "POL-009",
+      "policy_b": "POL-010",
+      "section_a": "3.3",
+      "section_b": "4.1",
+      "text_a": "Encryption keys must be rotated at least annually and stored in an approved key management system (KMS/HSM).",
+      "text_b": "All cloud object and block storage containing Confidential or Restricted data must be encrypted at rest using AES-256 encryption.",
+      "topic": "encryption_at_rest",
+      "relationship": "COMPLEMENTARY",
+      "confidence": 0.65,
+      "explanation": "POL-009 \u00a73.3 and POL-010 \u00a74.1 both address 'encryption_at_rest' in different scopes ('general' vs 'confidential_restricted_data') without contradicting each other. Related but not duplicative.",
+      "similarity": 0.0982,
+      "match_reason": "same_topic",
+      "controls": [
+        "GDPR Article 32",
+        "NIST SP 800-53 SC-28 (Protection of Information at Rest)"
+      ],
+      "severity": "INFO"
+    },
+    {
+      "pair_id": "POL-004-3.2-o2__POL-009-3.3-o4",
+      "obligation_a_id": "POL-004-3.2-o2",
+      "obligation_b_id": "POL-009-3.3-o4",
+      "policy_a": "POL-004",
+      "policy_b": "POL-009",
+      "section_a": "3.2",
+      "section_b": "3.3",
+      "text_a": "Confidential and Restricted data must be encrypted at rest using industry-standard encryption (minimum AES-256) and in transit using TLS 1.2 or higher.",
+      "text_b": "Encryption keys must be rotated at least annually and stored in an approved key management system (KMS/HSM).",
+      "topic": "encryption_at_rest",
+      "relationship": "COMPLEMENTARY",
+      "confidence": 0.65,
+      "explanation": "POL-004 \u00a73.2 and POL-009 \u00a73.3 both address 'encryption_at_rest' in different scopes ('confidential_restricted_data' vs 'general') without contradicting each other. Related but not duplicative.",
+      "similarity": 0.0889,
+      "match_reason": "same_topic",
+      "controls": [
+        "GDPR Article 32",
+        "NIST SP 800-53 SC-28 (Protection of Information at Rest)"
+      ],
+      "severity": "INFO"
+    },
+    {
+      "pair_id": "POL-002-5.1-o1__POL-003-3.2-o2",
+      "obligation_a_id": "POL-002-5.1-o1",
+      "obligation_b_id": "POL-003-3.2-o2",
+      "policy_a": "POL-002",
+      "policy_b": "POL-003",
+      "section_a": "5.1",
+      "section_b": "3.2",
+      "text_a": "All cloud-hosted data stores must use AES-256 encryption at rest.",
+      "text_b": "All web traffic should be encrypted using TLS 1.0 or higher when accessing corporate resources remotely.",
+      "topic": "encryption_at_rest",
+      "relationship": "COMPLEMENTARY",
+      "confidence": 0.65,
+      "explanation": "POL-002 \u00a75.1 and POL-003 \u00a73.2 both address 'encryption_at_rest' in different scopes ('cloud_accounts' vs 'general') without contradicting each other. Related but not duplicative.",
+      "similarity": 0.0851,
+      "match_reason": "same_topic",
+      "controls": [
+        "GDPR Article 32",
+        "NIST SP 800-53 SC-28 (Protection of Information at Rest)"
+      ],
+      "severity": "INFO"
+    }
+  ],
+  "stalest_policies": [
+    {
+      "policy_id": "POL-007",
+      "policy_title": "Network Security Policy",
+      "last_reviewed": "2021-09-01",
+      "months_since_review": 45.0,
+      "review_status": "critical",
+      "deprecated_references": [
+        {
+          "reference": "TLS 1.0",
+          "reason": "Deprecated by IETF RFC 8996 (2021); superseded by TLS 1.2+"
+        },
+        {
+          "reference": "SHA-1",
+          "reason": "Cryptographically broken since 2017 (SHAttered); superseded by SHA-256"
+        }
+      ],
+      "staleness_score": 100,
+      "summary": "Last reviewed 45 months ago (critical). References deprecated standard(s): TLS 1.0, SHA-1.",
+      "controls": [
+        "ISO 27001 A.5.2 / Clause 5.2 (Review of Policies)",
+        "NIST SP 800-53 PL-1 (Policy and Procedures)"
+      ]
+    },
+    {
+      "policy_id": "POL-014",
+      "policy_title": "Legacy Systems Support Policy",
+      "last_reviewed": "2019-05-08",
+      "months_since_review": 72.8,
+      "review_status": "critical",
+      "deprecated_references": [
+        {
+          "reference": "SHA-1",
+          "reason": "Cryptographically broken since 2017 (SHAttered); superseded by SHA-256"
+        },
+        {
+          "reference": "Windows Server 2012",
+          "reason": "End of extended support (Oct 2023)"
+        }
+      ],
+      "staleness_score": 100,
+      "summary": "Last reviewed 73 months ago (critical). References deprecated standard(s): SHA-1, Windows Server 2012.",
+      "controls": [
+        "ISO 27001 A.5.2 / Clause 5.2 (Review of Policies)",
+        "NIST SP 800-53 PL-1 (Policy and Procedures)"
+      ]
+    },
+    {
+      "policy_id": "POL-009",
+      "policy_title": "Encryption Standards Policy",
+      "last_reviewed": "2022-11-05",
+      "months_since_review": 30.9,
+      "review_status": "critical",
+      "deprecated_references": [
+        {
+          "reference": "TLS 1.0",
+          "reason": "Deprecated by IETF RFC 8996 (2021); superseded by TLS 1.2+"
+        },
+        {
+          "reference": "TLS 1.1",
+          "reason": "Deprecated by IETF RFC 8996 (2021); superseded by TLS 1.2+"
+        }
+      ],
+      "staleness_score": 92,
+      "summary": "Last reviewed 31 months ago (critical). References deprecated standard(s): TLS 1.0, TLS 1.1.",
+      "controls": [
+        "ISO 27001 A.5.2 / Clause 5.2 (Review of Policies)",
+        "NIST SP 800-53 PL-1 (Policy and Procedures)"
+      ]
+    },
+    {
+      "policy_id": "POL-003",
+      "policy_title": "Acceptable Use Policy",
+      "last_reviewed": "2020-06-01",
+      "months_since_review": 60.0,
+      "review_status": "critical",
+      "deprecated_references": [
+        {
+          "reference": "TLS 1.0",
+          "reason": "Deprecated by IETF RFC 8996 (2021); superseded by TLS 1.2+"
+        }
+      ],
+      "staleness_score": 80,
+      "summary": "Last reviewed 60 months ago (critical). References deprecated standard(s): TLS 1.0.",
+      "controls": [
+        "ISO 27001 A.5.2 / Clause 5.2 (Review of Policies)",
+        "NIST SP 800-53 PL-1 (Policy and Procedures)"
+      ]
+    },
+    {
+      "policy_id": "POL-015",
+      "policy_title": "Vendor & Third-Party Risk Policy",
+      "last_reviewed": "2020-11-11",
+      "months_since_review": 54.7,
+      "review_status": "critical",
+      "deprecated_references": [
+        {
+          "reference": "NIST SP 800-53 Rev 4",
+          "reason": "Superseded by NIST SP 800-53 Rev 5 (published Sept 2020)"
+        }
+      ],
+      "staleness_score": 80,
+      "summary": "Last reviewed 55 months ago (critical). References deprecated standard(s): NIST SP 800-53 Rev 4.",
+      "controls": [
+        "ISO 27001 A.5.2 / Clause 5.2 (Review of Policies)",
+        "NIST SP 800-53 PL-1 (Policy and Procedures)"
+      ]
+    },
+    {
+      "policy_id": "POL-001",
+      "policy_title": "Password Policy",
+      "last_reviewed": "2021-03-15",
+      "months_since_review": 50.5,
+      "review_status": "critical",
+      "deprecated_references": [],
+      "staleness_score": 60,
+      "summary": "Last reviewed 50 months ago (critical).",
+      "controls": [
+        "ISO 27001 A.5.2 / Clause 5.2 (Review of Policies)",
+        "NIST SP 800-53 PL-1 (Policy and Procedures)"
+      ]
+    },
+    {
+      "policy_id": "POL-004",
+      "policy_title": "Data Classification Policy",
+      "last_reviewed": "2022-02-20",
+      "months_since_review": 39.4,
+      "review_status": "stale",
+      "deprecated_references": [],
+      "staleness_score": 60,
+      "summary": "Last reviewed 39 months ago (stale).",
+      "controls": [
+        "ISO 27001 A.5.2 / Clause 5.2 (Review of Policies)",
+        "NIST SP 800-53 PL-1 (Policy and Procedures)"
+      ]
+    },
+    {
+      "policy_id": "POL-011",
+      "policy_title": "Logging & Monitoring Policy",
+      "last_reviewed": "2021-04-22",
+      "months_since_review": 49.3,
+      "review_status": "critical",
+      "deprecated_references": [],
+      "staleness_score": 60,
+      "summary": "Last reviewed 49 months ago (critical).",
+      "controls": [
+        "ISO 27001 A.5.2 / Clause 5.2 (Review of Policies)",
+        "NIST SP 800-53 PL-1 (Policy and Procedures)"
+      ]
+    },
+    {
+      "policy_id": "POL-016",
+      "policy_title": "Data Backup Policy",
+      "last_reviewed": "2021-09-01",
+      "months_since_review": 45.0,
+      "review_status": "stale",
+      "deprecated_references": [],
+      "staleness_score": 60,
+      "summary": "Last reviewed 45 months ago (stale).",
+      "controls": [
+        "ISO 27001 A.5.2 / Clause 5.2 (Review of Policies)",
+        "NIST SP 800-53 PL-1 (Policy and Procedures)"
+      ]
+    },
+    {
+      "policy_id": "POL-013",
+      "policy_title": "Identity & Access Management Policy",
+      "last_reviewed": "2022-07-19",
+      "months_since_review": 34.4,
+      "review_status": "stale",
+      "deprecated_references": [],
+      "staleness_score": 57,
+      "summary": "Last reviewed 34 months ago (stale).",
+      "controls": [
+        "ISO 27001 A.5.2 / Clause 5.2 (Review of Policies)",
+        "NIST SP 800-53 PL-1 (Policy and Procedures)"
+      ]
+    }
+  ],
+  "policy_scores": [
+    {
+      "policy_id": "POL-002",
+      "title": "Cloud Security Policy",
+      "team": "Cloud Engineering",
+      "conflict_count": 3,
+      "redundant_count": 4,
+      "complementary_count": 11,
+      "staleness_score": 28,
+      "review_status": "aging",
+      "health_score": 0
+    },
+    {
+      "policy_id": "POL-009",
+      "title": "Encryption Standards Policy",
+      "team": "Security Architecture",
+      "conflict_count": 1,
+      "redundant_count": 3,
+      "complementary_count": 8,
+      "staleness_score": 92,
+      "review_status": "critical",
+      "health_score": 19
+    },
+    {
+      "policy_id": "POL-014",
+      "title": "Legacy Systems Support Policy",
+      "team": "Infrastructure",
+      "conflict_count": 2,
+      "redundant_count": 0,
+      "complementary_count": 1,
+      "staleness_score": 100,
+      "review_status": "critical",
+      "health_score": 20
+    },
+    {
+      "policy_id": "POL-005",
+      "title": "Data Retention Policy",
+      "team": "Legal",
+      "conflict_count": 3,
+      "redundant_count": 0,
+      "complementary_count": 2,
+      "staleness_score": 41,
+      "review_status": "stale",
+      "health_score": 24
+    },
+    {
+      "policy_id": "POL-007",
+      "title": "Network Security Policy",
+      "team": "Infrastructure",
+      "conflict_count": 1,
+      "redundant_count": 1,
+      "complementary_count": 3,
+      "staleness_score": 100,
+      "review_status": "critical",
+      "health_score": 32
+    },
+    {
+      "policy_id": "POL-011",
+      "title": "Logging & Monitoring Policy",
+      "team": "Security Operations",
+      "conflict_count": 1,
+      "redundant_count": 3,
+      "complementary_count": 3,
+      "staleness_score": 60,
+      "review_status": "critical",
+      "health_score": 32
+    },
+    {
+      "policy_id": "POL-001",
+      "title": "Password Policy",
+      "team": "IT Security",
+      "conflict_count": 2,
+      "redundant_count": 0,
+      "complementary_count": 2,
+      "staleness_score": 60,
+      "review_status": "critical",
+      "health_score": 36
+    },
+    {
+      "policy_id": "POL-006",
+      "title": "Data Subject Rights & Privacy Policy",
+      "team": "Legal",
+      "conflict_count": 2,
+      "redundant_count": 0,
+      "complementary_count": 2,
+      "staleness_score": 37,
+      "review_status": "stale",
+      "health_score": 45
+    },
+    {
+      "policy_id": "POL-013",
+      "title": "Identity & Access Management Policy",
+      "team": "Identity & Access Management",
+      "conflict_count": 1,
+      "redundant_count": 0,
+      "complementary_count": 1,
+      "staleness_score": 57,
+      "review_status": "stale",
+      "health_score": 57
+    },
+    {
+      "policy_id": "POL-004",
+      "title": "Data Classification Policy",
+      "team": "Compliance",
+      "conflict_count": 0,
+      "redundant_count": 2,
+      "complementary_count": 4,
+      "staleness_score": 60,
+      "review_status": "stale",
+      "health_score": 60
+    },
+    {
+      "policy_id": "POL-003",
+      "title": "Acceptable Use Policy",
+      "team": "Human Resources",
+      "conflict_count": 0,
+      "redundant_count": 0,
+      "complementary_count": 8,
+      "staleness_score": 80,
+      "review_status": "critical",
+      "health_score": 68
+    },
+    {
+      "policy_id": "POL-015",
+      "title": "Vendor & Third-Party Risk Policy",
+      "team": "Procurement",
+      "conflict_count": 0,
+      "redundant_count": 0,
+      "complementary_count": 0,
+      "staleness_score": 80,
+      "review_status": "critical",
+      "health_score": 68
+    },
+    {
+      "policy_id": "POL-016",
+      "title": "Data Backup Policy",
+      "team": "Infrastructure",
+      "conflict_count": 0,
+      "redundant_count": 1,
+      "complementary_count": 7,
+      "staleness_score": 60,
+      "review_status": "stale",
+      "health_score": 68
+    },
+    {
+      "policy_id": "POL-010",
+      "title": "Cloud Storage Security Policy",
+      "team": "Cloud Engineering",
+      "conflict_count": 0,
+      "redundant_count": 2,
+      "complementary_count": 4,
+      "staleness_score": 28,
+      "review_status": "aging",
+      "health_score": 73
+    },
+    {
+      "policy_id": "POL-012",
+      "title": "Incident Response Policy",
+      "team": "Security Operations",
+      "conflict_count": 0,
+      "redundant_count": 0,
+      "complementary_count": 4,
+      "staleness_score": 48,
+      "review_status": "stale",
+      "health_score": 81
+    },
+    {
+      "policy_id": "POL-017",
+      "title": "Cloud Resilience & Backup Policy",
+      "team": "Cloud Engineering",
+      "conflict_count": 0,
+      "redundant_count": 0,
+      "complementary_count": 2,
+      "staleness_score": 28,
+      "review_status": "aging",
+      "health_score": 89
+    },
+    {
+      "policy_id": "POL-008",
+      "title": "Remote Access & CI/CD Exception Policy",
+      "team": "DevOps",
+      "conflict_count": 0,
+      "redundant_count": 0,
+      "complementary_count": 2,
+      "staleness_score": 24,
+      "review_status": "aging",
+      "health_score": 90
+    }
+  ]
+}

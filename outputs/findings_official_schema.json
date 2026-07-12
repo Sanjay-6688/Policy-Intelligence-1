@@ -1,0 +1,580 @@
+{
+  "findings": [
+    {
+      "finding_type": "CONFLICT",
+      "severity": "HIGH",
+      "policy_a": "Password Policy \u00a73.1",
+      "policy_b": "Cloud Security Policy \u00a75.2",
+      "description": "POL-001 \u00a73.1 ('All employees must rotate passwords every 90 days for all corporate accounts, including cloud-hosted systems.') requires 'password_rotation', while POL-002 \u00a75.2 ('Forced password rotation is deprecated as a control in favor of MFA and will not be required for cloud-hosted systems.') prohibits or exempts the same obligation. Both apply to overlapping scope ('cloud_accounts' vs 'cloud_accounts'). These are both active, approved policies.",
+      "scope_analysis": "Both apply to overlapping scope ('cloud_accounts' vs 'cloud_accounts').",
+      "recommendation": "Harmonize the two policies on 'password_rotation': either scope one policy to explicitly exempt the other's context, or escalate to the policy owners to agree which control takes precedence.",
+      "compliance_impact": [
+        "COBIT 2019 APO03 (Maintain Policy Framework)",
+        "ISO 27001 A.5.1 (Policies for Information Security)",
+        "NIST SP 800-53 IA-5 (Authenticator Management)"
+      ]
+    },
+    {
+      "finding_type": "CONFLICT",
+      "severity": "HIGH",
+      "policy_a": "Data Retention Policy \u00a73.1",
+      "policy_b": "Data Subject Rights & Privacy Policy \u00a74.2",
+      "description": "POL-005 \u00a73.1 ('Financial and transactional records must be retained for a minimum of 7 years from the date of creation, in accordance with SOX requirements.') requires 'data_retention', while POL-006 \u00a74.2 ('Personal data must not be retained longer than necessary for the purpose for which it was collected.') prohibits or exempts the same obligation. Both apply to overlapping scope ('general' vs 'general'). These are both active, approved policies.",
+      "scope_analysis": "Both apply to overlapping scope ('general' vs 'general').",
+      "recommendation": "Harmonize the two policies on 'data_retention': either scope one policy to explicitly exempt the other's context, or escalate to the policy owners to agree which control takes precedence.",
+      "compliance_impact": [
+        "COBIT 2019 APO03 (Maintain Policy Framework)",
+        "GDPR Article 5 (Storage Limitation)",
+        "ISO 27001 A.5.1 (Policies for Information Security)",
+        "SOX \u00a7802"
+      ]
+    },
+    {
+      "finding_type": "CONFLICT",
+      "severity": "HIGH",
+      "policy_a": "Data Retention Policy \u00a73.2",
+      "policy_b": "Logging & Monitoring Policy \u00a73.2",
+      "description": "POL-005 \u00a73.2 specifies '3_years' while POL-011 \u00a73.2 specifies '1_years' for the same 'log_retention' obligation and overlapping scope ('general'). These parameters cannot both be satisfied simultaneously.",
+      "scope_analysis": "POL-005 \u00a73.2 specifies '3_years' while POL-011 \u00a73.2 specifies '1_years' for the same 'log_retention' obligation and overlapping scope ('general').",
+      "recommendation": "Harmonize the two policies on 'log_retention': either scope one policy to explicitly exempt the other's context, or escalate to the policy owners to agree which control takes precedence.",
+      "compliance_impact": [
+        "COBIT 2019 APO03 (Maintain Policy Framework)",
+        "ISO 27001 A.5.1 (Policies for Information Security)",
+        "NIST SP 800-53 AU-11 (Audit Record Retention)"
+      ]
+    },
+    {
+      "finding_type": "CONFLICT",
+      "severity": "HIGH",
+      "policy_a": "Network Security Policy \u00a73.2",
+      "policy_b": "Encryption Standards Policy \u00a73.2",
+      "description": "POL-007 \u00a73.2 ('TLS 1.0 and SHA-1 remain an approved, recommended fallback for backward compatibility with legacy vendor appliances until those appliances are decommissioned.') requires 'encryption_in_transit', while POL-009 \u00a73.2 ('TLS 1.0 and TLS 1.1 are prohibited for any new system.') prohibits or exempts the same obligation. Scopes differ ('vendors' vs 'general') but no exception clause reconciles them \u2014 this looks like an unaddressed gap rather than an intentional carve-out. These are both active, approved policies.",
+      "scope_analysis": "Topic 'encryption_in_transit' \u2014 see description for the full scope reasoning.",
+      "recommendation": "Harmonize the two policies on 'encryption_in_transit': either scope one policy to explicitly exempt the other's context, or escalate to the policy owners to agree which control takes precedence.",
+      "compliance_impact": [
+        "COBIT 2019 APO03 (Maintain Policy Framework)",
+        "GDPR Article 32",
+        "ISO 27001 A.5.1 (Policies for Information Security)",
+        "NIST SP 800-53 SC-8 (Transmission Confidentiality and Integrity)"
+      ]
+    },
+    {
+      "finding_type": "CONFLICT",
+      "severity": "HIGH",
+      "policy_a": "Identity & Access Management Policy \u00a73.1",
+      "policy_b": "Legacy Systems Support Policy \u00a73.1",
+      "description": "POL-013 \u00a73.1 ('Multi-factor authentication (MFA) must be enforced for all privileged and administrative accounts on all systems, with no exceptions.') requires 'mfa', while POL-014 \u00a73.1 ('The legacy administrative console for on-prem systems may be accessed using a strong password alone; MFA is not required for these consoles due to compatibility limitations with the legacy authentication module.') prohibits or exempts the same obligation. Scopes differ ('privileged_accounts' vs 'legacy_admin_console') but no exception clause reconciles them \u2014 this looks like an unaddressed gap rather than an intentional carve-out. These are both active, approved policies.",
+      "scope_analysis": "Topic 'mfa' \u2014 see description for the full scope reasoning.",
+      "recommendation": "Harmonize the two policies on 'mfa': either scope one policy to explicitly exempt the other's context, or escalate to the policy owners to agree which control takes precedence.",
+      "compliance_impact": [
+        "COBIT 2019 APO03 (Maintain Policy Framework)",
+        "ISO 27001 A.5.1 (Policies for Information Security)",
+        "NIST SP 800-53 IA-2 (Identification and Authentication)"
+      ]
+    },
+    {
+      "finding_type": "CONFLICT",
+      "severity": "HIGH",
+      "policy_a": "Cloud Security Policy \u00a75.2",
+      "policy_b": "Legacy Systems Support Policy \u00a73.1",
+      "description": "POL-002 \u00a75.2 ('Instead, multi-factor authentication (MFA) must be enforced on all cloud accounts as the primary defense against credential compromise.') requires 'mfa', while POL-014 \u00a73.1 ('The legacy administrative console for on-prem systems may be accessed using a strong password alone; MFA is not required for these consoles due to compatibility limitations with the legacy authentication module.') prohibits or exempts the same obligation. Scopes differ ('cloud_accounts' vs 'legacy_admin_console') but no exception clause reconciles them \u2014 this looks like an unaddressed gap rather than an intentional carve-out. These are both active, approved policies.",
+      "scope_analysis": "Topic 'mfa' \u2014 see description for the full scope reasoning.",
+      "recommendation": "Harmonize the two policies on 'mfa': either scope one policy to explicitly exempt the other's context, or escalate to the policy owners to agree which control takes precedence.",
+      "compliance_impact": [
+        "COBIT 2019 APO03 (Maintain Policy Framework)",
+        "ISO 27001 A.5.1 (Policies for Information Security)",
+        "NIST SP 800-53 IA-2 (Identification and Authentication)"
+      ]
+    },
+    {
+      "finding_type": "STALE",
+      "severity": "HIGH",
+      "policy": "Network Security Policy (last reviewed 2021-09-01)",
+      "description": "Last reviewed 45 months ago (critical). References deprecated standard(s): TLS 1.0, SHA-1.",
+      "recommendation": "Schedule immediate review; references deprecated standard(s): TLS 1.0, SHA-1.",
+      "compliance_impact": [
+        "ISO 27001 A.5.2 / Clause 5.2 (Review of Policies)",
+        "NIST SP 800-53 PL-1 (Policy and Procedures)"
+      ]
+    },
+    {
+      "finding_type": "STALE",
+      "severity": "HIGH",
+      "policy": "Legacy Systems Support Policy (last reviewed 2019-05-08)",
+      "description": "Last reviewed 73 months ago (critical). References deprecated standard(s): SHA-1, Windows Server 2012.",
+      "recommendation": "Schedule immediate review; references deprecated standard(s): SHA-1, Windows Server 2012.",
+      "compliance_impact": [
+        "ISO 27001 A.5.2 / Clause 5.2 (Review of Policies)",
+        "NIST SP 800-53 PL-1 (Policy and Procedures)"
+      ]
+    },
+    {
+      "finding_type": "STALE",
+      "severity": "HIGH",
+      "policy": "Encryption Standards Policy (last reviewed 2022-11-05)",
+      "description": "Last reviewed 31 months ago (critical). References deprecated standard(s): TLS 1.0, TLS 1.1.",
+      "recommendation": "Schedule immediate review; references deprecated standard(s): TLS 1.0, TLS 1.1.",
+      "compliance_impact": [
+        "ISO 27001 A.5.2 / Clause 5.2 (Review of Policies)",
+        "NIST SP 800-53 PL-1 (Policy and Procedures)"
+      ]
+    },
+    {
+      "finding_type": "STALE",
+      "severity": "HIGH",
+      "policy": "Acceptable Use Policy (last reviewed 2020-06-01)",
+      "description": "Last reviewed 60 months ago (critical). References deprecated standard(s): TLS 1.0.",
+      "recommendation": "Schedule immediate review; references deprecated standard(s): TLS 1.0.",
+      "compliance_impact": [
+        "ISO 27001 A.5.2 / Clause 5.2 (Review of Policies)",
+        "NIST SP 800-53 PL-1 (Policy and Procedures)"
+      ]
+    },
+    {
+      "finding_type": "STALE",
+      "severity": "HIGH",
+      "policy": "Vendor & Third-Party Risk Policy (last reviewed 2020-11-11)",
+      "description": "Last reviewed 55 months ago (critical). References deprecated standard(s): NIST SP 800-53 Rev 4.",
+      "recommendation": "Schedule immediate review; references deprecated standard(s): NIST SP 800-53 Rev 4.",
+      "compliance_impact": [
+        "ISO 27001 A.5.2 / Clause 5.2 (Review of Policies)",
+        "NIST SP 800-53 PL-1 (Policy and Procedures)"
+      ]
+    },
+    {
+      "finding_type": "STALE",
+      "severity": "HIGH",
+      "policy": "Password Policy (last reviewed 2021-03-15)",
+      "description": "Last reviewed 50 months ago (critical).",
+      "recommendation": "Schedule a review to confirm the policy still reflects current practice.",
+      "compliance_impact": [
+        "ISO 27001 A.5.2 / Clause 5.2 (Review of Policies)",
+        "NIST SP 800-53 PL-1 (Policy and Procedures)"
+      ]
+    },
+    {
+      "finding_type": "STALE",
+      "severity": "HIGH",
+      "policy": "Logging & Monitoring Policy (last reviewed 2021-04-22)",
+      "description": "Last reviewed 49 months ago (critical).",
+      "recommendation": "Schedule a review to confirm the policy still reflects current practice.",
+      "compliance_impact": [
+        "ISO 27001 A.5.2 / Clause 5.2 (Review of Policies)",
+        "NIST SP 800-53 PL-1 (Policy and Procedures)"
+      ]
+    },
+    {
+      "finding_type": "REDUNDANCY",
+      "severity": "MEDIUM",
+      "policy_a": "Encryption Standards Policy \u00a73.1",
+      "policy_b": "Cloud Storage Security Policy \u00a74.1",
+      "description": "POL-009 \u00a73.1 and POL-010 \u00a74.1 impose the same 'encryption_at_rest' obligation ('mandatory') on the same scope ('confidential_restricted_data') in different wording. Consider consolidating ownership or cross-referencing one policy from the other to reduce maintenance burden.",
+      "recommendation": "Cross-reference the two policies on 'encryption_at_rest' (or consolidate ownership) so a future update to one doesn't silently diverge from the other.",
+      "compliance_impact": [
+        "COBIT 2019 APO03 (Maintain Policy Framework)",
+        "GDPR Article 32",
+        "NIST SP 800-53 SC-28 (Protection of Information at Rest)"
+      ]
+    },
+    {
+      "finding_type": "REDUNDANCY",
+      "severity": "MEDIUM",
+      "policy_a": "Data Classification Policy \u00a73.2",
+      "policy_b": "Encryption Standards Policy \u00a73.1",
+      "description": "POL-004 \u00a73.2 and POL-009 \u00a73.1 impose the same 'encryption_at_rest' obligation ('mandatory') on the same scope ('confidential_restricted_data') in different wording. Consider consolidating ownership or cross-referencing one policy from the other to reduce maintenance burden.",
+      "recommendation": "Cross-reference the two policies on 'encryption_at_rest' (or consolidate ownership) so a future update to one doesn't silently diverge from the other.",
+      "compliance_impact": [
+        "COBIT 2019 APO03 (Maintain Policy Framework)",
+        "GDPR Article 32",
+        "NIST SP 800-53 SC-28 (Protection of Information at Rest)"
+      ]
+    },
+    {
+      "finding_type": "REDUNDANCY",
+      "severity": "MEDIUM",
+      "policy_a": "Data Classification Policy \u00a73.2",
+      "policy_b": "Cloud Storage Security Policy \u00a74.1",
+      "description": "POL-004 \u00a73.2 and POL-010 \u00a74.1 impose the same 'encryption_at_rest' obligation ('mandatory') on the same scope ('confidential_restricted_data') in different wording. Consider consolidating ownership or cross-referencing one policy from the other to reduce maintenance burden.",
+      "recommendation": "Cross-reference the two policies on 'encryption_at_rest' (or consolidate ownership) so a future update to one doesn't silently diverge from the other.",
+      "compliance_impact": [
+        "COBIT 2019 APO03 (Maintain Policy Framework)",
+        "GDPR Article 32",
+        "NIST SP 800-53 SC-28 (Protection of Information at Rest)"
+      ]
+    },
+    {
+      "finding_type": "REDUNDANCY",
+      "severity": "MEDIUM",
+      "policy_a": "Cloud Security Policy \u00a75.4",
+      "policy_b": "Network Security Policy \u00a73.3",
+      "description": "POL-002 \u00a75.4 and POL-007 \u00a73.3 impose the same 'firewall_network' obligation ('mandatory') on the same scope ('general') in different wording. Consider consolidating ownership or cross-referencing one policy from the other to reduce maintenance burden.",
+      "recommendation": "Cross-reference the two policies on 'firewall_network' (or consolidate ownership) so a future update to one doesn't silently diverge from the other.",
+      "compliance_impact": [
+        "CIS Control 12 (Network Infrastructure)",
+        "COBIT 2019 APO03 (Maintain Policy Framework)",
+        "NIST SP 800-53 SC-7 (Boundary Protection)"
+      ]
+    },
+    {
+      "finding_type": "REDUNDANCY",
+      "severity": "MEDIUM",
+      "policy_a": "Cloud Security Policy \u00a75.3",
+      "policy_b": "Logging & Monitoring Policy \u00a73.1",
+      "description": "POL-002 \u00a75.3 and POL-011 \u00a73.1 impose the same 'logging_monitoring' obligation ('prohibited') on the same scope ('general') in different wording. Consider consolidating ownership or cross-referencing one policy from the other to reduce maintenance burden.",
+      "recommendation": "Cross-reference the two policies on 'logging_monitoring' (or consolidate ownership) so a future update to one doesn't silently diverge from the other.",
+      "compliance_impact": [
+        "COBIT 2019 APO03 (Maintain Policy Framework)",
+        "NIST SP 800-53 AU-2 (Audit Events)",
+        "NIST SP 800-53 SI-4 (System Monitoring)"
+      ]
+    },
+    {
+      "finding_type": "PARTIAL_REDUNDANCY",
+      "severity": "MEDIUM",
+      "policy_a": "Encryption Standards Policy \u00a73.3",
+      "policy_b": "Data Backup Policy \u00a73.3",
+      "description": "POL-009 \u00a73.3 and POL-016 \u00a73.3 impose the same 'encryption_at_rest' obligation ('mandatory') on the same scope ('general') in different wording. Consider consolidating ownership or cross-referencing one policy from the other to reduce maintenance burden.",
+      "recommendation": "Cross-reference the two policies on 'encryption_at_rest' (or consolidate ownership) so a future update to one doesn't silently diverge from the other.",
+      "compliance_impact": [
+        "COBIT 2019 APO03 (Maintain Policy Framework)",
+        "GDPR Article 32",
+        "NIST SP 800-53 SC-28 (Protection of Information at Rest)"
+      ]
+    },
+    {
+      "finding_type": "STALE",
+      "severity": "MEDIUM",
+      "policy": "Data Classification Policy (last reviewed 2022-02-20)",
+      "description": "Last reviewed 39 months ago (stale).",
+      "recommendation": "Schedule a review to confirm the policy still reflects current practice.",
+      "compliance_impact": [
+        "ISO 27001 A.5.2 / Clause 5.2 (Review of Policies)",
+        "NIST SP 800-53 PL-1 (Policy and Procedures)"
+      ]
+    },
+    {
+      "finding_type": "STALE",
+      "severity": "MEDIUM",
+      "policy": "Data Backup Policy (last reviewed 2021-09-01)",
+      "description": "Last reviewed 45 months ago (stale).",
+      "recommendation": "Schedule a review to confirm the policy still reflects current practice.",
+      "compliance_impact": [
+        "ISO 27001 A.5.2 / Clause 5.2 (Review of Policies)",
+        "NIST SP 800-53 PL-1 (Policy and Procedures)"
+      ]
+    },
+    {
+      "finding_type": "STALE",
+      "severity": "MEDIUM",
+      "policy": "Identity & Access Management Policy (last reviewed 2022-07-19)",
+      "description": "Last reviewed 34 months ago (stale).",
+      "recommendation": "Schedule a review to confirm the policy still reflects current practice.",
+      "compliance_impact": [
+        "ISO 27001 A.5.2 / Clause 5.2 (Review of Policies)",
+        "NIST SP 800-53 PL-1 (Policy and Procedures)"
+      ]
+    },
+    {
+      "finding_type": "COMPLEMENTARY",
+      "severity": "INFO",
+      "policy_a": "Data Backup Policy \u00a73.2",
+      "policy_b": "Cloud Resilience & Backup Policy \u00a74.1",
+      "description": "POL-017 carves out a scoped exception to POL-016's 'backup' requirement for 'cloud_accounts' rather than contradicting it outright. POL-016 \u00a73.2 applies to 'general'; POL-017 \u00a74.1 narrows this to 'cloud_accounts', conditioned on: \"provided replication is verified quarterly and covers all Restricted-tier data.\". This reads as an authorized carve-out, not an unreconciled conflict \u2014 but confirm the exception is still actively enforced.",
+      "recommendation": "No action required, but confirm the exception/process governing 'backup' is still actively enforced and periodically re-validated.",
+      "compliance_impact": [
+        "NIST SP 800-53 CP-9 (System Backup)"
+      ]
+    },
+    {
+      "finding_type": "COMPLEMENTARY",
+      "severity": "INFO",
+      "policy_a": "Cloud Security Policy \u00a75.3",
+      "policy_b": "Incident Response Policy \u00a75.1",
+      "description": "POL-012 carves out a scoped exception to POL-002's 'logging_monitoring' requirement for 'general' rather than contradicting it outright. POL-002 \u00a75.3 applies to 'general'; POL-012 \u00a75.1 narrows this to 'general', conditioned on: \"if required for forensic isolation, provided the exception is documented in the incident ticket and reviewed within 24 hours by the CISO.\". This reads as an authorized carve-out, not an unreconciled conflict \u2014 but confirm the exception is still actively enforced.",
+      "recommendation": "No action required, but confirm the exception/process governing 'logging_monitoring' is still actively enforced and periodically re-validated.",
+      "compliance_impact": [
+        "NIST SP 800-53 AU-2 (Audit Events)",
+        "NIST SP 800-53 SI-4 (System Monitoring)"
+      ]
+    },
+    {
+      "finding_type": "COMPLEMENTARY",
+      "severity": "INFO",
+      "policy_a": "Network Security Policy \u00a73.1",
+      "policy_b": "Remote Access & CI/CD Exception Policy \u00a72.1",
+      "description": "POL-008 carves out a scoped exception to POL-007's 'vpn_remote_access' requirement for 'cicd_pipelines' rather than contradicting it outright. POL-007 \u00a73.1 applies to 'all_employees'; POL-008 \u00a72.1 narrows this to 'cicd_pipelines', conditioned on: \"provided that connections are authenticated via short-lived, scoped service credentials and originate from an allow-listed CI/CD IP range.\". This reads as an authorized carve-out, not an unreconciled conflict \u2014 but confirm the exception is still actively enforced.",
+      "recommendation": "No action required, but confirm the exception/process governing 'vpn_remote_access' is still actively enforced and periodically re-validated.",
+      "compliance_impact": [
+        "NIST SP 800-53 AC-17 (Remote Access)"
+      ]
+    },
+    {
+      "finding_type": "COMPLEMENTARY",
+      "severity": "INFO",
+      "policy_a": "Logging & Monitoring Policy \u00a73.1",
+      "policy_b": "Incident Response Policy \u00a75.1",
+      "description": "POL-012 carves out a scoped exception to POL-011's 'logging_monitoring' requirement for 'general' rather than contradicting it outright. POL-011 \u00a73.1 applies to 'general'; POL-012 \u00a75.1 narrows this to 'general', conditioned on: \"if required for forensic isolation, provided the exception is documented in the incident ticket and reviewed within 24 hours by the CISO.\". This reads as an authorized carve-out, not an unreconciled conflict \u2014 but confirm the exception is still actively enforced.",
+      "recommendation": "No action required, but confirm the exception/process governing 'logging_monitoring' is still actively enforced and periodically re-validated.",
+      "compliance_impact": [
+        "NIST SP 800-53 AU-2 (Audit Events)",
+        "NIST SP 800-53 SI-4 (System Monitoring)"
+      ]
+    },
+    {
+      "finding_type": "COMPLEMENTARY",
+      "severity": "INFO",
+      "policy_a": "Data Retention Policy \u00a73.3",
+      "policy_b": "Data Subject Rights & Privacy Policy \u00a74.1",
+      "description": "POL-005 \u00a73.3 and POL-006 \u00a74.1 both govern 'data_retention', applying to a different scope ('general' vs 'eu_data_subjects'). One of them defines an authorized process/exception: \"except where the organization is subject to an overriding legal retention obligation.\". This reads as a reconciled carve-out rather than a competing baseline rule \u2014 confirm the exception process is still active.",
+      "recommendation": "No action required, but confirm the exception/process governing 'data_retention' is still actively enforced and periodically re-validated.",
+      "compliance_impact": [
+        "GDPR Article 5 (Storage Limitation)",
+        "SOX \u00a7802"
+      ]
+    },
+    {
+      "finding_type": "COMPLEMENTARY",
+      "severity": "INFO",
+      "policy_a": "Cloud Security Policy \u00a75.3",
+      "policy_b": "Logging & Monitoring Policy \u00a73.1",
+      "description": "POL-002 \u00a75.3 and POL-011 \u00a73.1 both address 'logging_monitoring' in different scopes ('general' vs 'production_systems') without contradicting each other. Related but not duplicative.",
+      "recommendation": "No action required, but confirm the exception/process governing 'logging_monitoring' is still actively enforced and periodically re-validated.",
+      "compliance_impact": [
+        "NIST SP 800-53 AU-2 (Audit Events)",
+        "NIST SP 800-53 SI-4 (System Monitoring)"
+      ]
+    },
+    {
+      "finding_type": "COMPLEMENTARY",
+      "severity": "INFO",
+      "policy_a": "Cloud Security Policy \u00a75.2",
+      "policy_b": "Identity & Access Management Policy \u00a73.1",
+      "description": "POL-002 \u00a75.2 and POL-013 \u00a73.1 both address 'mfa' in different scopes ('cloud_accounts' vs 'privileged_accounts') without contradicting each other. Related but not duplicative.",
+      "recommendation": "No action required, but confirm the exception/process governing 'mfa' is still actively enforced and periodically re-validated.",
+      "compliance_impact": [
+        "NIST SP 800-53 IA-2 (Identification and Authentication)"
+      ]
+    },
+    {
+      "finding_type": "COMPLEMENTARY",
+      "severity": "INFO",
+      "policy_a": "Cloud Security Policy \u00a75.1",
+      "policy_b": "Cloud Storage Security Policy \u00a74.1",
+      "description": "POL-002 \u00a75.1 and POL-010 \u00a74.1 both address 'encryption_at_rest' in different scopes ('cloud_accounts' vs 'confidential_restricted_data') without contradicting each other. Related but not duplicative.",
+      "recommendation": "No action required, but confirm the exception/process governing 'encryption_at_rest' is still actively enforced and periodically re-validated.",
+      "compliance_impact": [
+        "GDPR Article 32",
+        "NIST SP 800-53 SC-28 (Protection of Information at Rest)"
+      ]
+    },
+    {
+      "finding_type": "COMPLEMENTARY",
+      "severity": "INFO",
+      "policy_a": "Encryption Standards Policy \u00a73.1",
+      "policy_b": "Data Backup Policy \u00a73.3",
+      "description": "POL-009 \u00a73.1 and POL-016 \u00a73.3 both address 'encryption_at_rest' in different scopes ('confidential_restricted_data' vs 'general') without contradicting each other. Related but not duplicative.",
+      "recommendation": "No action required, but confirm the exception/process governing 'encryption_at_rest' is still actively enforced and periodically re-validated.",
+      "compliance_impact": [
+        "GDPR Article 32",
+        "NIST SP 800-53 SC-28 (Protection of Information at Rest)"
+      ]
+    },
+    {
+      "finding_type": "COMPLEMENTARY",
+      "severity": "INFO",
+      "policy_a": "Password Policy \u00a73.2",
+      "policy_b": "Acceptable Use Policy \u00a73.1",
+      "description": "POL-001 \u00a73.2 and POL-003 \u00a73.1 both address 'password_hygiene' in different scopes ('general' vs 'general') without contradicting each other. Related but not duplicative.",
+      "recommendation": "No action required, but confirm the exception/process governing 'password_hygiene' is still actively enforced and periodically re-validated.",
+      "compliance_impact": []
+    },
+    {
+      "finding_type": "COMPLEMENTARY",
+      "severity": "INFO",
+      "policy_a": "Cloud Security Policy \u00a75.1",
+      "policy_b": "Encryption Standards Policy \u00a73.1",
+      "description": "POL-002 \u00a75.1 and POL-009 \u00a73.1 both address 'encryption_at_rest' in different scopes ('cloud_accounts' vs 'confidential_restricted_data') without contradicting each other. Related but not duplicative.",
+      "recommendation": "No action required, but confirm the exception/process governing 'encryption_at_rest' is still actively enforced and periodically re-validated.",
+      "compliance_impact": [
+        "GDPR Article 32",
+        "NIST SP 800-53 SC-28 (Protection of Information at Rest)"
+      ]
+    },
+    {
+      "finding_type": "COMPLEMENTARY",
+      "severity": "INFO",
+      "policy_a": "Acceptable Use Policy \u00a73.2",
+      "policy_b": "Data Classification Policy \u00a73.2",
+      "description": "POL-003 \u00a73.2 and POL-004 \u00a73.2 both address 'encryption_at_rest' in different scopes ('general' vs 'confidential_restricted_data') without contradicting each other. Related but not duplicative.",
+      "recommendation": "No action required, but confirm the exception/process governing 'encryption_at_rest' is still actively enforced and periodically re-validated.",
+      "compliance_impact": [
+        "GDPR Article 32",
+        "NIST SP 800-53 SC-28 (Protection of Information at Rest)"
+      ]
+    },
+    {
+      "finding_type": "COMPLEMENTARY",
+      "severity": "INFO",
+      "policy_a": "Cloud Storage Security Policy \u00a74.1",
+      "policy_b": "Data Backup Policy \u00a73.3",
+      "description": "POL-010 \u00a74.1 and POL-016 \u00a73.3 both address 'encryption_at_rest' in different scopes ('confidential_restricted_data' vs 'general') without contradicting each other. Related but not duplicative.",
+      "recommendation": "No action required, but confirm the exception/process governing 'encryption_at_rest' is still actively enforced and periodically re-validated.",
+      "compliance_impact": [
+        "GDPR Article 32",
+        "NIST SP 800-53 SC-28 (Protection of Information at Rest)"
+      ]
+    },
+    {
+      "finding_type": "COMPLEMENTARY",
+      "severity": "INFO",
+      "policy_a": "Cloud Security Policy \u00a75.1",
+      "policy_b": "Data Classification Policy \u00a73.2",
+      "description": "POL-002 \u00a75.1 and POL-004 \u00a73.2 both address 'encryption_at_rest' in different scopes ('cloud_accounts' vs 'confidential_restricted_data') without contradicting each other. Related but not duplicative.",
+      "recommendation": "No action required, but confirm the exception/process governing 'encryption_at_rest' is still actively enforced and periodically re-validated.",
+      "compliance_impact": [
+        "GDPR Article 32",
+        "NIST SP 800-53 SC-28 (Protection of Information at Rest)"
+      ]
+    },
+    {
+      "finding_type": "COMPLEMENTARY",
+      "severity": "INFO",
+      "policy_a": "Data Classification Policy \u00a73.2",
+      "policy_b": "Data Backup Policy \u00a73.3",
+      "description": "POL-004 \u00a73.2 and POL-016 \u00a73.3 both address 'encryption_at_rest' in different scopes ('confidential_restricted_data' vs 'general') without contradicting each other. Related but not duplicative.",
+      "recommendation": "No action required, but confirm the exception/process governing 'encryption_at_rest' is still actively enforced and periodically re-validated.",
+      "compliance_impact": [
+        "GDPR Article 32",
+        "NIST SP 800-53 SC-28 (Protection of Information at Rest)"
+      ]
+    },
+    {
+      "finding_type": "COMPLEMENTARY",
+      "severity": "INFO",
+      "policy_a": "Cloud Security Policy \u00a75.1",
+      "policy_b": "Data Backup Policy \u00a73.3",
+      "description": "POL-002 \u00a75.1 and POL-016 \u00a73.3 both address 'encryption_at_rest' in different scopes ('cloud_accounts' vs 'general') without contradicting each other. Related but not duplicative.",
+      "recommendation": "No action required, but confirm the exception/process governing 'encryption_at_rest' is still actively enforced and periodically re-validated.",
+      "compliance_impact": [
+        "GDPR Article 32",
+        "NIST SP 800-53 SC-28 (Protection of Information at Rest)"
+      ]
+    },
+    {
+      "finding_type": "COMPLEMENTARY",
+      "severity": "INFO",
+      "policy_a": "Acceptable Use Policy \u00a73.2",
+      "policy_b": "Data Backup Policy \u00a73.3",
+      "description": "POL-003 \u00a73.2 and POL-016 \u00a73.3 both address 'encryption_at_rest' in different scopes ('general' vs 'general') without contradicting each other. Related but not duplicative.",
+      "recommendation": "No action required, but confirm the exception/process governing 'encryption_at_rest' is still actively enforced and periodically re-validated.",
+      "compliance_impact": [
+        "GDPR Article 32",
+        "NIST SP 800-53 SC-28 (Protection of Information at Rest)"
+      ]
+    },
+    {
+      "finding_type": "COMPLEMENTARY",
+      "severity": "INFO",
+      "policy_a": "Network Security Policy \u00a73.2",
+      "policy_b": "Encryption Standards Policy \u00a73.2",
+      "description": "POL-007 \u00a73.2 and POL-009 \u00a73.2 both address 'encryption_in_transit' in different scopes ('vendors' vs 'general') without contradicting each other. Related but not duplicative.",
+      "recommendation": "No action required, but confirm the exception/process governing 'encryption_in_transit' is still actively enforced and periodically re-validated.",
+      "compliance_impact": [
+        "GDPR Article 32",
+        "NIST SP 800-53 SC-8 (Transmission Confidentiality and Integrity)"
+      ]
+    },
+    {
+      "finding_type": "COMPLEMENTARY",
+      "severity": "INFO",
+      "policy_a": "Acceptable Use Policy \u00a73.2",
+      "policy_b": "Encryption Standards Policy \u00a73.1",
+      "description": "POL-003 \u00a73.2 and POL-009 \u00a73.1 both address 'encryption_at_rest' in different scopes ('general' vs 'confidential_restricted_data') without contradicting each other. Related but not duplicative.",
+      "recommendation": "No action required, but confirm the exception/process governing 'encryption_at_rest' is still actively enforced and periodically re-validated.",
+      "compliance_impact": [
+        "GDPR Article 32",
+        "NIST SP 800-53 SC-28 (Protection of Information at Rest)"
+      ]
+    },
+    {
+      "finding_type": "COMPLEMENTARY",
+      "severity": "INFO",
+      "policy_a": "Cloud Security Policy \u00a75.2",
+      "policy_b": "Legacy Systems Support Policy \u00a73.1",
+      "description": "POL-002 \u00a75.2 and POL-014 \u00a73.1 both address 'password_rotation/mfa' in different scopes ('cloud_accounts' vs 'legacy_admin_console') without contradicting each other. Related but not duplicative.",
+      "recommendation": "No action required, but confirm the exception/process governing 'password_rotation / mfa' is still actively enforced and periodically re-validated.",
+      "compliance_impact": [
+        "NIST SP 800-53 IA-2 (Identification and Authentication)",
+        "NIST SP 800-53 IA-5 (Authenticator Management)"
+      ]
+    },
+    {
+      "finding_type": "COMPLEMENTARY",
+      "severity": "INFO",
+      "policy_a": "Acceptable Use Policy \u00a73.2",
+      "policy_b": "Cloud Storage Security Policy \u00a74.1",
+      "description": "POL-003 \u00a73.2 and POL-010 \u00a74.1 both address 'encryption_at_rest' in different scopes ('general' vs 'confidential_restricted_data') without contradicting each other. Related but not duplicative.",
+      "recommendation": "No action required, but confirm the exception/process governing 'encryption_at_rest' is still actively enforced and periodically re-validated.",
+      "compliance_impact": [
+        "GDPR Article 32",
+        "NIST SP 800-53 SC-28 (Protection of Information at Rest)"
+      ]
+    },
+    {
+      "finding_type": "COMPLEMENTARY",
+      "severity": "INFO",
+      "policy_a": "Encryption Standards Policy \u00a73.3",
+      "policy_b": "Cloud Storage Security Policy \u00a74.1",
+      "description": "POL-009 \u00a73.3 and POL-010 \u00a74.1 both address 'encryption_at_rest' in different scopes ('general' vs 'confidential_restricted_data') without contradicting each other. Related but not duplicative.",
+      "recommendation": "No action required, but confirm the exception/process governing 'encryption_at_rest' is still actively enforced and periodically re-validated.",
+      "compliance_impact": [
+        "GDPR Article 32",
+        "NIST SP 800-53 SC-28 (Protection of Information at Rest)"
+      ]
+    },
+    {
+      "finding_type": "COMPLEMENTARY",
+      "severity": "INFO",
+      "policy_a": "Data Classification Policy \u00a73.2",
+      "policy_b": "Encryption Standards Policy \u00a73.3",
+      "description": "POL-004 \u00a73.2 and POL-009 \u00a73.3 both address 'encryption_at_rest' in different scopes ('confidential_restricted_data' vs 'general') without contradicting each other. Related but not duplicative.",
+      "recommendation": "No action required, but confirm the exception/process governing 'encryption_at_rest' is still actively enforced and periodically re-validated.",
+      "compliance_impact": [
+        "GDPR Article 32",
+        "NIST SP 800-53 SC-28 (Protection of Information at Rest)"
+      ]
+    },
+    {
+      "finding_type": "COMPLEMENTARY",
+      "severity": "INFO",
+      "policy_a": "Cloud Security Policy \u00a75.1",
+      "policy_b": "Acceptable Use Policy \u00a73.2",
+      "description": "POL-002 \u00a75.1 and POL-003 \u00a73.2 both address 'encryption_at_rest' in different scopes ('cloud_accounts' vs 'general') without contradicting each other. Related but not duplicative.",
+      "recommendation": "No action required, but confirm the exception/process governing 'encryption_at_rest' is still actively enforced and periodically re-validated.",
+      "compliance_impact": [
+        "GDPR Article 32",
+        "NIST SP 800-53 SC-28 (Protection of Information at Rest)"
+      ]
+    }
+  ],
+  "policy_health_score": {
+    "cloud_security_policy": 0,
+    "encryption_standards_policy": 19,
+    "legacy_systems_support_policy": 20,
+    "data_retention_policy": 24,
+    "network_security_policy": 32,
+    "logging_monitoring_policy": 32,
+    "password_policy": 36,
+    "data_subject_rights_privacy_policy": 45,
+    "identity_access_management_policy": 57,
+    "data_classification_policy": 60,
+    "acceptable_use_policy": 68,
+    "vendor_third_party_risk_policy": 68,
+    "data_backup_policy": 68,
+    "cloud_storage_security_policy": 73,
+    "incident_response_policy": 81,
+    "cloud_resilience_backup_policy": 89,
+    "remote_access_ci_cd_exception_policy": 90,
+    "overall": 51
+  }
+}

@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: policy-intelligence
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn dashboard.app:app --bind 0.0.0.0:$PORT --timeout 120
+    healthCheckPath: /healthz
+    envVars:
+      - key: GROQ_API_KEY
+        sync: false   # set manually in the Render dashboard, never committed to git
+      - key: PYTHON_VERSION
+        value: 3.12.7
